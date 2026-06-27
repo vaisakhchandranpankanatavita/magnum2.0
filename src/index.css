@@ -22,28 +22,25 @@
   }
 
   .bg-animate-1 {
-    /* Warm, premium cream to soft gold shift */
-    background: linear-gradient(-45deg, #FFFCF5, #FDF8E8, #FFFFFF, #FAF7F0);
+    background: linear-gradient(-45deg, #F2D7C9, color-mix(in srgb, #D9A441 20%, #F2D7C9), color-mix(in srgb, #8C3A3A 15%, #F2D7C9), #F2D7C9);
     background-size: 400% 400%;
     animation: gradient-shift-1 15s ease infinite;
   }
 
   .bg-animate-2 {
-    /* Clean, tech-focused very soft blue/grey shift */
-    background: linear-gradient(120deg, #FFFFFF, #F1F5F9, #F8FAFC, #F3F4F6);
+    background: linear-gradient(120deg, #F2D7C9, color-mix(in srgb, #2F6F6D 15%, #F2D7C9), color-mix(in srgb, #D9A441 15%, #F2D7C9), #F2D7C9);
     background-size: 300% 300%;
     animation: gradient-shift-2 18s ease infinite;
   }
 
   .bg-animate-3 {
-    /* Soft, elegant neutral-warm shift */
-    background: linear-gradient(to right, #FFFBF5, #FEF8F9, #FFFFFF, #FFFDF8);
+    background: linear-gradient(to right, color-mix(in srgb, #8C3A3A 15%, #F2D7C9), #F2D7C9, color-mix(in srgb, #2F6F6D 15%, #F2D7C9), #F2D7C9);
     background-size: 200% auto;
     animation: gradient-shift-1 14s linear infinite;
   }
 
   .bg-animate-primary {
-    background: linear-gradient(135deg, var(--color-primary), #D4AF37, #b59226, var(--color-primary));
+    background: linear-gradient(135deg, #D9A441, color-mix(in srgb, #D9A441 60%, #F2D7C9), color-mix(in srgb, #D9A441 80%, #8C3A3A), #D9A441);
     background-size: 300% 300%;
     animation: gradient-shift-2 15s ease infinite;
   }

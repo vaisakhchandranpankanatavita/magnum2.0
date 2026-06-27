@@ -10,16 +10,16 @@ export default {
         'surface-light': 'var(--color-surface)',
         
         primary: {
-          DEFAULT: '#D4AF37',
-          hover: '#C39F2D',
-          light: '#FDF8EC',
+          DEFAULT: '#D9A441',
+          hover: '#C29135',
+          light: '#F8F1E1',
         },
         
         accent: {
-          cyan: '#06b6d4',
-          emerald: '#10b981',
-          purple: '#8b5cf6',
-          orange: '#f97316',
+          cyan: '#2F6F6D',
+          emerald: '#2F6F6D',
+          purple: '#8C3A3A',
+          orange: '#D9A441',
         },
         
         'text-primary': 'var(--color-text-primary)',

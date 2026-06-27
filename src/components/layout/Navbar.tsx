@@ -16,10 +16,8 @@ export function Navbar() {
   const { itemCount, openDrawer } = useCart()
   const location = useLocation()
   
-  // Is it the homepage with the dark hero video at the top?
-  const isHome = location.pathname === '/'
-  // Should we force dark mode for the navbar? (Only on home page when NOT scrolled)
-  const forceDark = isHome && !scrolled
+  // The user requested that the topbar text never turns white.
+  // We will always use the default light theme (dark text) and ensure the background provides contrast.
 
   useEffect(() => {
     const onScroll = (e: any) => {
@@ -36,17 +34,14 @@ export function Navbar() {
     <>
       <header
         className={clsx(
-          "sticky top-0 z-50 w-full transition-all duration-300 text-text-primary",
-          forceDark && "theme-dark"
+          "sticky top-0 z-50 w-full transition-all duration-300"
         )}
         style={{
           background: scrolled 
             ? 'color-mix(in srgb, var(--color-bg) 98%, transparent)' 
-            : forceDark 
-              ? 'transparent' 
-              : 'color-mix(in srgb, var(--color-bg) 80%, transparent)',
-          backdropFilter: (scrolled || !forceDark) ? 'blur(24px)' : 'none',
-          WebkitBackdropFilter: (scrolled || !forceDark) ? 'blur(24px)' : 'none',
+            : 'color-mix(in srgb, var(--color-bg) 90%, transparent)',
+          backdropFilter: 'blur(24px)',
+          WebkitBackdropFilter: 'blur(24px)',
           borderBottom: scrolled ? '1px solid var(--color-border)' : '1px solid transparent',
         }}
       >
@@ -57,13 +52,13 @@ export function Navbar() {
           {/* Logo — LEFT (adapts by switching images and blend modes) */}
           <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', flexShrink: 0 }}>
             <img
-              src={forceDark ? "/logo-transparent.png" : "/logo.png"}
+              src="/logo.png"
               alt="Magnum Innovations"
               style={{ 
                 height: '38px', 
                 width: 'auto', 
                 objectFit: 'contain',
-                mixBlendMode: forceDark ? 'normal' : 'multiply',
+                mixBlendMode: 'multiply',
                 transition: 'all 0.3s ease'
               }}
             />
