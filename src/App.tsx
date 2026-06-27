@@ -11,6 +11,7 @@ const Checkout         = lazy(() => import('@/pages/Checkout'))
 const OrderConfirmation = lazy(() => import('@/pages/OrderConfirmation'))
 const About            = lazy(() => import('@/pages/About'))
 const Contact          = lazy(() => import('@/pages/Contact'))
+const Admin            = lazy(() => import('@/pages/Admin'))
 const NotFound         = lazy(() => import('@/pages/NotFound'))
 
 function PageFallback() {
@@ -34,6 +35,7 @@ export default function App() {
           <Route path="/order-confirmation" element={<OrderConfirmation />} />
           <Route path="/about"              element={<About />} />
           <Route path="/contact"            element={<Contact />} />
+          <Route path="/admin"              element={<Admin />} />
           <Route path="*"                   element={<NotFound />} />
         </Route>
       </Routes>

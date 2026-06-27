@@ -41,7 +41,7 @@ export default function About() {
               <p className="eyebrow mb-6">About us</p>
               <h1
                 className="section-headline"
-                style={{ fontFamily: '"DM Serif Display", Georgia, serif' }}
+                style={{ fontFamily: '\"Space Grotesk\", system-ui, sans-serif' }}
               >
                 Built in Ernakulam.<br />Trusted across India.
               </h1>
@@ -81,7 +81,7 @@ export default function About() {
               >
                 <p
                   style={{
-                    fontFamily: '"DM Serif Display", Georgia, serif',
+                    fontFamily: '\"Space Grotesk\", system-ui, sans-serif',
                     fontSize: 'clamp(2rem, 4vw, 3rem)',
                     fontWeight: 300,
                     color: 'var(--color-text-primary)',
@@ -107,7 +107,7 @@ export default function About() {
               <p className="eyebrow mb-6">Why Magnum</p>
               <h2
                 className="section-headline"
-                style={{ fontFamily: '"DM Serif Display", Georgia, serif', fontSize: 'clamp(1.6rem, 3vw, 2.5rem)', marginBottom: '32px' }}
+                style={{ fontFamily: '\"Space Grotesk\", system-ui, sans-serif', fontSize: 'clamp(1.6rem, 3vw, 2.5rem)', marginBottom: '32px' }}
               >
                 Designed for Indian conditions
               </h2>
@@ -127,7 +127,7 @@ export default function About() {
                     }}
                     style={{ borderLeft: '1px solid rgba(255,255,255,0.08)', paddingLeft: '24px' }}
                   >
-                    <h3 style={{ fontFamily: '"DM Sans"', fontWeight: 400, fontSize: '0.95rem', color: 'var(--color-text-primary)', marginBottom: '6px' }}>
+                    <h3 style={{ fontFamily: '\"Outfit\"', fontWeight: 400, fontSize: '0.95rem', color: 'var(--color-text-primary)', marginBottom: '6px' }}>
                       {item.title}
                     </h3>
                     <p className="body-text" style={{ fontSize: '0.9rem' }}>{item.body}</p>
@@ -141,7 +141,7 @@ export default function About() {
               <p className="eyebrow mb-6">Certifications</p>
               <h2
                 className="section-headline"
-                style={{ fontFamily: '"DM Serif Display", Georgia, serif', fontSize: 'clamp(1.6rem, 3vw, 2.5rem)', marginBottom: '32px' }}
+                style={{ fontFamily: '\"Space Grotesk\", system-ui, sans-serif', fontSize: 'clamp(1.6rem, 3vw, 2.5rem)', marginBottom: '32px' }}
               >
                 Standards we meet
               </h2>
@@ -166,7 +166,7 @@ export default function About() {
                       borderBottom: i < 2 ? '1px solid rgba(255,255,255,0.08)' : 'none',
                     }}
                   >
-                    <p style={{ fontFamily: '"DM Serif Display", Georgia, serif', fontSize: '1.2rem', color: 'var(--color-text-primary)', marginBottom: '6px' }}>
+                    <p style={{ fontFamily: '\"Space Grotesk\", system-ui, sans-serif', fontSize: '1.2rem', color: 'var(--color-text-primary)', marginBottom: '6px' }}>
                       {cert.name}
                     </p>
                     <p className="eyebrow">{cert.desc}</p>

@@ -18,11 +18,9 @@ export function ContextSection() {
   return (
     <section
       ref={ref}
-      className="snap-section relative overflow-hidden"
+      className="snap-section relative overflow-hidden bg-bg-light"
       style={{
         padding: 'var(--section-padding) var(--container-px)',
-        background: 'var(--color-bg)',
-        borderTop: '1px solid rgba(255,255,255,0.06)',
       }}
     >
       {/* Parallax decorative background number */}
@@ -33,11 +31,11 @@ export function ContextSection() {
       >
         <span
           style={{
-            fontFamily: '"DM Serif Display", Georgia, serif',
+            fontFamily: '\"Space Grotesk\", system-ui, sans-serif',
             fontWeight: 200,
             fontSize: 'clamp(8rem, 20vw, 18rem)',
             lineHeight: 1,
-            color: 'var(--color-text-primary)',
+            color: '#e5e5e5', // light grey for background 01
           }}
         >
           01
@@ -48,14 +46,14 @@ export function ContextSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
           {/* Left: Pull quote — slides in from left */}
           <ScrollReveal variant="left">
-            <p className="eyebrow mb-8">Context</p>
+            <p className="eyebrow mb-8 text-primary font-bold tracking-widest">OUR STORY</p>
             <blockquote
+              className="text-transparent bg-clip-text bg-gradient-to-br from-text-primary-light to-accent-orange"
               style={{
-                fontFamily: '"DM Serif Display", Georgia, serif',
-                fontWeight: 400,
-                fontSize: 'clamp(1.6rem, 3.5vw, 2.8rem)',
-                lineHeight: 1.2,
-                color: 'var(--color-text-primary)',
+                fontFamily: '"Space Grotesk", system-ui, sans-serif',
+                fontWeight: 600,
+                fontSize: 'clamp(1.8rem, 4vw, 3.2rem)',
+                lineHeight: 1.15,
                 letterSpacing: '-0.02em',
                 margin: 0,
                 padding: 0,
@@ -64,23 +62,23 @@ export function ContextSection() {
             >
               "We build the machines that feed families and hatch futures — right here in Kochi."
             </blockquote>
+            <div className="w-24 h-1 bg-primary mt-10 rounded-full opacity-60"></div>
           </ScrollReveal>
 
           {/* Right: body + stat cells — slides in from right */}
           <div>
             <ScrollReveal variant="right" delay={0.1}>
-              <p className="body-text mb-6">
+              <p className="text-text-secondary-light text-lg leading-relaxed mb-6">
                 Magnum Innovations started with one clear idea: Indian poultry farmers and food processors deserved reliable, precision-built equipment at an honest price — not expensive imports with slow support.
               </p>
-              <p className="body-text mb-12">
+              <p className="text-text-secondary-light text-lg leading-relaxed mb-12">
                 Since 2019 we have designed and manufactured fully automatic egg incubators, multi-tray food dehydrators, and essential poultry accessories from our facility in Kochi, Kerala. Every unit ships with a warranty and direct-from-manufacturer support.
               </p>
             </ScrollReveal>
 
             {/* Stat cells — stagger up */}
             <motion.div
-              className="grid grid-cols-2"
-              style={{ border: '1px solid rgba(255,255,255,0.08)' }}
+              className="grid grid-cols-2 rounded-2xl border border-border-light overflow-hidden bg-surface-light"
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: '0px' }}
@@ -95,16 +93,16 @@ export function ContextSection() {
                   }}
                   style={{
                     padding: '32px 24px',
-                    borderRight: i % 2 === 0 ? '1px solid rgba(255,255,255,0.08)' : 'none',
-                    borderBottom: i < 2 ? '1px solid rgba(255,255,255,0.08)' : 'none',
+                    borderRight: i % 2 === 0 ? '1px solid var(--color-border-light, #e5e5e5)' : 'none',
+                    borderBottom: i < 2 ? '1px solid var(--color-border-light, #e5e5e5)' : 'none',
                   }}
                 >
                   <p
+                    className="text-text-primary-light"
                     style={{
-                      fontFamily: '"DM Serif Display", Georgia, serif',
+                      fontFamily: '"Space Grotesk", system-ui, sans-serif',
                       fontSize: 'clamp(1.5rem, 3vw, 2.5rem)',
-                      fontWeight: 300,
-                      color: 'var(--color-text-primary)',
+                      fontWeight: 600,
                       lineHeight: 1,
                       marginBottom: '8px',
                     }}

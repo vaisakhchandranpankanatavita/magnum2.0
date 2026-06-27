@@ -14,7 +14,7 @@ const inputStyle: React.CSSProperties = {
   border: 'none',
   borderBottom: '1px solid rgba(255,255,255,0.2)',
   color: 'var(--color-text-primary)',
-  fontFamily: '"DM Sans", system-ui, sans-serif',
+  fontFamily: '\"Outfit\", system-ui, sans-serif',
   fontWeight: 300,
   fontSize: '1rem',
   padding: '12px 0',
@@ -105,7 +105,7 @@ export default function Contact() {
               <p className="eyebrow mb-6">Contact</p>
               <h1
                 className="section-headline"
-                style={{ fontFamily: '"DM Serif Display", Georgia, serif', marginBottom: '40px' }}
+                style={{ fontFamily: '\"Space Grotesk\", system-ui, sans-serif', marginBottom: '40px' }}
               >
                 Talk to us
               </h1>

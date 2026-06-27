@@ -30,7 +30,8 @@ export function Hero() {
           playsInline
           aria-hidden
         />
-        <div className="absolute inset-0" style={{ background: 'rgba(13,13,13,0.35)' }} />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#161618]/95 via-[#161618]/75 to-[#D4AF37]/25 mix-blend-multiply" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#161618] via-transparent to-transparent" />
       </motion.div>
 
       {/* Content — parallax + fade on scroll */}
@@ -59,20 +60,23 @@ export function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: [0.25, 0, 0, 1] }}
             >
-              <p className="eyebrow mb-6">Precision Built</p>
+              <p className="eyebrow mb-6 text-primary">Precision Built in Kerala</p>
               <h1
-                className="hero-headline"
-                style={{ fontFamily: '"DM Serif Display", Georgia, serif' }}
+                className="hero-headline drop-shadow-lg"
+                style={{ fontFamily: '\"Space Grotesk\", system-ui, sans-serif' }}
               >
-                Quality incubators and dryers,<br />
-                built for India.
+                Intelligent incubators and <br />
+                premium dehydrators.
               </h1>
-              <p className="body-text mt-6" style={{ maxWidth: '440px' }}>
-                Magnum Innovations manufactures fully automatic egg incubators and food dehydrators trusted by poultry farmers and food processors across India since 2019.
+              <p className="body-text mt-6 text-text-primary/90" style={{ maxWidth: '480px', fontSize: '1.1rem', lineHeight: '1.6' }}>
+                Engineered for maximum yield and efficiency. Magnum Innovations delivers fully automatic, factory-direct equipment trusted by 500+ professionals across India.
               </p>
-              <div className="mt-8">
-                <Link to="/products" className="btn-ghost">
-                  Shop products
+              <div className="mt-10 flex flex-wrap gap-4 items-center">
+                <Link to="/products" className="btn-primary">
+                  Explore Products
+                </Link>
+                <Link to="/about" className="btn-ghost">
+                  Our Story
                 </Link>
               </div>
             </motion.div>
@@ -87,7 +91,7 @@ export function Hero() {
               <div
                 className="absolute right-0 top-1/2 -translate-y-1/2 leading-none select-none pointer-events-none"
                 style={{
-                  fontFamily: '"DM Serif Display", Georgia, serif',
+                  fontFamily: '\"Space Grotesk\", system-ui, sans-serif',
                   fontWeight: 200,
                   fontSize: 'clamp(6rem, 15vw, 12rem)',
                   color: 'rgba(245,245,243,0.04)',
@@ -99,13 +103,13 @@ export function Hero() {
               </div>
               <div className="relative z-10 flex flex-col gap-10 items-end">
                 <div className="text-right">
-                  <p style={{ fontFamily: '"DM Serif Display", Georgia, serif', fontSize: '4rem', fontWeight: 300, lineHeight: 1, color: 'var(--color-text-primary)' }}>
+                  <p style={{ fontFamily: '\"Space Grotesk\", system-ui, sans-serif', fontSize: '4rem', fontWeight: 300, lineHeight: 1, color: 'var(--color-text-primary)' }}>
                     500+
                   </p>
                   <p className="eyebrow mt-2">happy customers</p>
                 </div>
                 <div className="text-right">
-                  <p style={{ fontFamily: '"DM Serif Display", Georgia, serif', fontSize: '3rem', fontWeight: 300, lineHeight: 1, color: 'var(--color-text-primary)' }}>
+                  <p style={{ fontFamily: '\"Space Grotesk\", system-ui, sans-serif', fontSize: '3rem', fontWeight: 300, lineHeight: 1, color: 'var(--color-text-primary)' }}>
                     4.3★
                   </p>
                   <p className="eyebrow mt-2">rated on IndiaMART</p>
@@ -127,7 +131,7 @@ export function Hero() {
                   className="stat-cell"
                   style={{ borderRight: i < 2 ? '1px solid rgba(255,255,255,0.08)' : 'none', padding: 'clamp(14px, 3vh, 28px) 0' }}
                 >
-                  <p style={{ fontFamily: '"DM Serif Display", Georgia, serif', fontSize: '2rem', fontWeight: 300, color: 'var(--color-text-primary)', lineHeight: 1 }}>
+                  <p style={{ fontFamily: '\"Space Grotesk\", system-ui, sans-serif', fontSize: '2rem', fontWeight: 300, color: 'var(--color-text-primary)', lineHeight: 1 }}>
                     {s.num}
                   </p>
                   <p className="eyebrow mt-2">{s.label}</p>

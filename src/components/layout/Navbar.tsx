@@ -142,7 +142,7 @@ export function Navbar() {
                 to={link.to}
                 end={link.to === '/'}
                 onClick={() => setMenuOpen(false)}
-                style={{ fontSize: '2rem', fontFamily: '"DM Serif Display", Georgia, serif', fontWeight: 400, color: 'var(--color-text-primary)', textDecoration: 'none' }}
+                style={{ fontSize: '2rem', fontFamily: '\"Space Grotesk\", system-ui, sans-serif', fontWeight: 400, color: 'var(--color-text-primary)', textDecoration: 'none' }}
               >
                 {link.label}
               </NavLink>

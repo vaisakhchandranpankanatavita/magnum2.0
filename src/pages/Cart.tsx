@@ -23,7 +23,7 @@ export default function Cart() {
             <p className="eyebrow mb-6">Cart</p>
             <h1
               className="section-headline"
-              style={{ fontFamily: '"DM Serif Display", Georgia, serif', marginBottom: '48px' }}
+              style={{ fontFamily: '\"Space Grotesk\", system-ui, sans-serif', marginBottom: '48px' }}
             >
               Your cart
             </h1>

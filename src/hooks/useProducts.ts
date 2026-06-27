@@ -1,6 +1,22 @@
 import { useQuery } from '@tanstack/react-query'
-import { products } from '@/data/products'
 import type { Product, ProductFilters, SortOption } from '@/types'
+
+const API_URL = 'http://localhost:3001/api'
+
+// Fetch all products from the backend
+export const fetchProducts = async (): Promise<Product[]> => {
+  const res = await fetch(`${API_URL}/products`)
+  if (!res.ok) throw new Error('Failed to fetch products')
+  return res.json()
+}
+
+export function useAllProducts() {
+  return useQuery({
+    queryKey: ['products', 'all'],
+    queryFn: fetchProducts,
+    staleTime: 5 * 60 * 1000, // 5 minutes
+  })
+}
 
 function filterAndSort(
   all: Product[],
@@ -46,14 +62,20 @@ function filterAndSort(
 }
 
 export function useProducts(filters: ProductFilters = {}, sort: SortOption = 'featured') {
-  return useQuery({
-    queryKey: ['products', filters, sort],
-    queryFn: () => Promise.resolve(filterAndSort(products, filters, sort)),
-    staleTime: Infinity,
-  })
+  const { data: allProducts = [], isLoading, error } = useAllProducts()
+  
+  return {
+    data: filterAndSort(allProducts, filters, sort),
+    isLoading,
+    error
+  }
 }
 
 export function usePriceRange() {
-  const prices = products.map(p => p.price)
+  const { data: allProducts = [] } = useAllProducts()
+  
+  if (allProducts.length === 0) return { min: 0, max: 1000000 }
+  
+  const prices = allProducts.map(p => p.price)
   return { min: Math.min(...prices), max: Math.max(...prices) }
 }

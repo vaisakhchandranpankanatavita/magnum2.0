@@ -9,17 +9,14 @@ const stats = [
 export function TrustSection() {
   return (
     <section
-      className="snap-section"
+      className="snap-section bg-bg"
       style={{
-        background: 'var(--color-bg)',
-        borderTop: '1px solid rgba(255,255,255,0.06)',
         padding: 'var(--section-padding) var(--container-px)',
       }}
     >
       <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto' }}>
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-3"
-          style={{ border: '1px solid rgba(255,255,255,0.08)' }}
+          className="grid grid-cols-1 md:grid-cols-3 rounded-2xl border border-border bg-surface overflow-hidden"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '0px' }}
@@ -34,12 +31,12 @@ export function TrustSection() {
               }}
               style={{
                 padding: 'clamp(32px, 5vw, 48px) clamp(24px, 4vw, 40px)',
-                borderRight: i < stats.length - 1 ? '1px solid rgba(255,255,255,0.08)' : 'none',
+                borderRight: i < stats.length - 1 ? '1px solid var(--color-border)' : 'none',
               }}
             >
               <p
                 style={{
-                  fontFamily: '"DM Serif Display", Georgia, serif',
+                  fontFamily: '\"Space Grotesk\", system-ui, sans-serif',
                   fontSize: 'clamp(2rem, 4vw, 3.5rem)',
                   fontWeight: 300,
                   color: 'var(--color-text-primary)',

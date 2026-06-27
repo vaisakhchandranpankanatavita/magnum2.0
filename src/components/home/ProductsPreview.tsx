@@ -9,7 +9,7 @@ const featured = [
     name: 'Magnum 70',
     subtitle: 'Egg Incubator',
     price: 15000,
-    image: 'https://5.imimg.com/data5/ANDROID/Default/2026/4/600785547/CT/VF/LN/80524934/product-jpeg-500x500.jpg',
+    image: '/images/magnum_70_transparent.png',
     specs: ['70 eggs', 'Auto turn', 'HYLAM body'],
   },
   {
@@ -17,7 +17,7 @@ const featured = [
     name: 'Magnum 100',
     subtitle: 'Egg Incubator',
     price: 20000,
-    image: 'https://5.imimg.com/data5/YZ/QX/RO/SELLER-80524934/fully-automatic-egg-hatching-machine-for-home-use-500x500.jpg',
+    image: '/images/magnum_100_transparent.png',
     specs: ['100 eggs', 'Forced air', '±0.1 °C'],
   },
   {
@@ -25,7 +25,7 @@ const featured = [
     name: 'Magnum 500',
     subtitle: 'Setter + Hatcher',
     price: 40000,
-    image: 'https://5.imimg.com/data5/WB/SK/NO/ANDROID-80524934/beautyplus-20191022194132418-save-jpg-500x500.jpg',
+    image: '/images/magnum_500_transparent.png',
     specs: ['500 eggs', 'Commercial', 'PID control'],
   },
   {
@@ -33,7 +33,7 @@ const featured = [
     name: 'Spices Dryer',
     subtitle: 'Food Dehydrator',
     price: 28000,
-    image: 'https://5.imimg.com/data5/ANDROID/Default/2026/6/617071775/ES/PM/DO/80524934/product-jpeg-500x500.jpg',
+    image: '/images/magnum_dryer_transparent.png',
     specs: ['10–50 kg/hr', '40–100 °C', 'Tray dryer'],
   },
 ]
@@ -41,11 +41,9 @@ const featured = [
 export function ProductsPreview() {
   return (
     <section
-      className="snap-section"
+      className="snap-section bg-bg"
       style={{
         padding: 'var(--section-padding) var(--container-px)',
-        background: 'var(--color-bg)',
-        borderTop: '1px solid rgba(255,255,255,0.06)',
       }}
     >
       <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto' }}>
@@ -53,15 +51,15 @@ export function ProductsPreview() {
         <ScrollReveal variant="up">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
             <div>
-              <p className="eyebrow mb-4" style={{ color: 'rgba(245,245,243,0.5)', letterSpacing: '0.15em', fontSize: '0.7rem' }}>
+              <p className="eyebrow mb-4 text-primary font-bold tracking-widest">
                 FEATURED PRODUCTS
               </p>
               <h2
+                className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent-orange"
                 style={{
-                  fontFamily: '"DM Serif Display", Georgia, serif',
-                  fontWeight: 400,
+                  fontFamily: '"Space Grotesk", system-ui, sans-serif',
+                  fontWeight: 600,
                   fontSize: 'clamp(1.8rem, 4vw, 2.8rem)',
-                  color: '#f5f5f3',
                   lineHeight: 1.1,
                   letterSpacing: '-0.02em',
                 }}
@@ -71,10 +69,10 @@ export function ProductsPreview() {
             </div>
             <Link
               to="/products"
-              className="btn-ghost"
+              className="btn-primary"
               style={{ alignSelf: 'flex-end', flexShrink: 0 }}
             >
-              All products →
+              Explore all products →
             </Link>
           </div>
         </ScrollReveal>
@@ -95,21 +93,16 @@ export function ProductsPreview() {
                 hidden: { opacity: 0, y: 30, scale: 0.97 },
                 visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.65, ease: [0.25, 0, 0, 1] } },
               }}
-              whileHover={{ y: -4, transition: { duration: 0.22, ease: 'easeOut' } }}
-              style={{
-                background: 'var(--color-surface)',
-                border: '1px solid rgba(255,255,255,0.1)',
-                display: 'flex',
-                flexDirection: 'column',
-              }}
+              whileHover={{ y: -6, transition: { duration: 0.22, ease: 'easeOut' } }}
+              className="bg-surface rounded-2xl border border-border shadow-md hover:shadow-2xl hover:border-primary/40 transition-all overflow-hidden flex flex-col"
             >
               {/* Product image */}
-              <div style={{ aspectRatio: '4/3', background: 'var(--color-surface)', overflow: 'hidden', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+              <div className="bg-surface-light/5" style={{ aspectRatio: '4/3', overflow: 'hidden', borderBottom: '1px solid var(--color-border)' }}>
                 {p.image ? (
                   <motion.img
                     src={p.image}
                     alt={p.name}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-contain p-4 drop-shadow-2xl"
                     loading="lazy"
                     whileHover={{ scale: 1.06 }}
                     transition={{ duration: 0.5, ease: 'easeOut' }}
@@ -127,15 +120,15 @@ export function ProductsPreview() {
               <div style={{ padding: '20px 20px 24px', flex: 1, display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {/* Category + name */}
                 <div>
-                  <p style={{ fontSize: '0.65rem', color: 'rgba(245,245,243,0.45)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: '6px' }}>
+                  <p className="text-text-secondary" style={{ fontSize: '0.65rem', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: '6px', fontWeight: 'bold' }}>
                     {p.subtitle}
                   </p>
                   <h3
+                    className="text-text-primary"
                     style={{
-                      fontFamily: '"DM Serif Display", Georgia, serif',
-                      fontWeight: 400,
-                      fontSize: '1.15rem',
-                      color: '#f5f5f3',
+                      fontFamily: '"Space Grotesk", system-ui, sans-serif',
+                      fontWeight: 600,
+                      fontSize: '1.25rem',
                       lineHeight: 1.2,
                     }}
                   >
@@ -148,12 +141,12 @@ export function ProductsPreview() {
                   {p.specs.map(s => (
                     <span
                       key={s}
+                      className="bg-primary/10 text-primary border border-primary/20 rounded-md"
                       style={{
                         fontSize: '0.7rem',
-                        color: 'rgba(245,245,243,0.65)',
-                        border: '1px solid rgba(255,255,255,0.12)',
-                        padding: '3px 8px',
+                        padding: '4px 10px',
                         letterSpacing: '0.05em',
+                        fontWeight: 600,
                       }}
                     >
                       {s}
@@ -163,18 +156,16 @@ export function ProductsPreview() {
 
                 {/* Price + CTA */}
                 <div
-                  className="flex items-center justify-between mt-auto pt-4"
-                  style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}
+                  className="flex items-center justify-between mt-auto pt-4 border-t border-border"
                 >
-                  <span style={{ fontFamily: '"DM Sans", system-ui, sans-serif', fontWeight: 400, fontSize: '1.05rem', color: '#f5f5f3' }}>
+                  <span className="text-text-primary" style={{ fontFamily: '"Outfit", system-ui, sans-serif', fontWeight: 600, fontSize: '1.1rem' }}>
                     {formatPrice(p.price)}
                   </span>
                   <Link
                     to={`/products/${p.slug}`}
-                    className="btn-ghost"
-                    style={{ padding: '6px 14px', fontSize: '0.7rem' }}
+                    className="text-primary font-bold text-sm hover:text-primary-hover transition-colors flex items-center gap-1"
                   >
-                    View →
+                    View details <span>→</span>
                   </Link>
                 </div>
               </div>

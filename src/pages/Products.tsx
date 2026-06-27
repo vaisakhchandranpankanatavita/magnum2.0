@@ -25,10 +25,19 @@ function ProductCard({ product }: { product: import('@/types').Product }) {
         border: '1px solid rgba(255,255,255,0.08)',
         display: 'flex',
         flexDirection: 'column',
-        transition: 'border-color 0.2s ease',
+        height: '100%',
+        borderRadius: '16px',
+        overflow: 'hidden',
+        transition: 'border-color 0.2s ease, transform 0.2s ease',
       }}
-      onMouseEnter={e => (e.currentTarget.style.borderColor = 'rgba(255,255,255,0.2)')}
-      onMouseLeave={e => (e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)')}
+      onMouseEnter={e => {
+        e.currentTarget.style.borderColor = 'rgba(255,255,255,0.2)'
+        e.currentTarget.style.transform = 'translateY(-4px)'
+      }}
+      onMouseLeave={e => {
+        e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)'
+        e.currentTarget.style.transform = 'translateY(0)'
+      }}
     >
       {/* Image */}
       <Link to={`/products/${product.slug}`}>
@@ -64,7 +73,7 @@ function ProductCard({ product }: { product: import('@/types').Product }) {
           <Link to={`/products/${product.slug}`} style={{ textDecoration: 'none' }}>
             <h3
               style={{
-                fontFamily: '"DM Serif Display", Georgia, serif',
+                fontFamily: '\"Space Grotesk\", system-ui, sans-serif',
                 fontWeight: 400,
                 fontSize: '1.1rem',
                 color: 'var(--color-text-primary)',
@@ -82,7 +91,7 @@ function ProductCard({ product }: { product: import('@/types').Product }) {
 
         <div className="flex items-center justify-between mt-auto pt-4" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
           <div>
-            <span style={{ fontFamily: '"DM Sans"', fontWeight: 300, fontSize: '1.1rem', color: 'var(--color-text-primary)' }}>
+            <span style={{ fontFamily: '\"Outfit\"', fontWeight: 300, fontSize: '1.1rem', color: 'var(--color-text-primary)' }}>
               {formatPrice(product.price)}
             </span>
             {product.compareAtPrice && (
@@ -149,7 +158,7 @@ export default function Products() {
             <p className="eyebrow mb-6">Products</p>
             <h1
               className="section-headline"
-              style={{ fontFamily: '"DM Serif Display", Georgia, serif' }}
+              style={{ fontFamily: '\"Space Grotesk\", system-ui, sans-serif' }}
             >
               {activeCategory?.name ?? 'The full range'}
             </h1>
@@ -199,7 +208,7 @@ export default function Products() {
                   color: 'var(--color-text-secondary)',
                   padding: '6px 12px',
                   fontSize: '0.75rem',
-                  fontFamily: '"DM Sans", system-ui, sans-serif',
+                  fontFamily: '\"Outfit\", system-ui, sans-serif',
                   outline: 'none',
                   cursor: 'pointer',
                   minHeight: '44px',
@@ -220,9 +229,9 @@ export default function Products() {
           ) : products.length === 0 ? (
             <p className="eyebrow" style={{ textAlign: 'center', padding: '64px 0' }}>No products found</p>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-0" style={{ border: '1px solid rgba(255,255,255,0.08)' }}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
               {products.map((product, i) => (
-                <ScrollReveal key={product.id} delay={i * 0.04} style={{ borderRight: 'none', borderBottom: 'none' }}>
+                <ScrollReveal key={product.id} delay={i * 0.04} style={{ height: '100%' }}>
                   <ProductCard product={product} />
                 </ScrollReveal>
               ))}

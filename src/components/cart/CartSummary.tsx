@@ -35,7 +35,7 @@ export function CartSummary({ onCheckout, showCheckoutButton = true }: CartSumma
         )}
         <div className="flex justify-between mt-3 pt-3" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
           <span className="eyebrow">Total</span>
-          <span style={{ fontFamily: '"DM Serif Display", Georgia, serif', fontSize: '1.1rem', color: 'var(--color-text-primary)' }}>
+          <span style={{ fontFamily: '\"Space Grotesk\", system-ui, sans-serif', fontSize: '1.1rem', color: 'var(--color-text-primary)' }}>
             {formatPrice(total)}
           </span>
         </div>

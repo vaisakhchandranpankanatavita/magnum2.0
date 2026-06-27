@@ -48,7 +48,7 @@ export function CheckoutForm({ onSubmit, isSubmitting = false }: CheckoutFormPro
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <h2 className="font-display font-bold text-xl text-neutral-800">Shipping Details</h2>
+      <h2 className="font-display font-bold text-xl text-text-primary">Shipping Details</h2>
 
       <Input label="Full Name" value={form.fullName} onChange={set('fullName')} error={errors.fullName} required placeholder="Rajesh Kumar" />
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

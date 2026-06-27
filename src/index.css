@@ -7,9 +7,7 @@
 @tailwind utilities;
 
 @layer base {
-  *, *::before, *::after {
-    border-radius: 0 !important;
-  }
+  /* Removed border-radius 0 for a softer modern look */
 
   html {
     overflow-x: clip;

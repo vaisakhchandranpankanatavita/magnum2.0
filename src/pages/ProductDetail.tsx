@@ -172,7 +172,7 @@ export default function ProductDetail() {
               <p className="eyebrow mb-4">{product.categorySlug.replace(/-/g, ' ')}</p>
               <h1
                 style={{
-                  fontFamily: '"DM Serif Display", Georgia, serif',
+                  fontFamily: '\"Space Grotesk\", system-ui, sans-serif',
                   fontWeight: 400,
                   fontSize: 'clamp(1.8rem, 4vw, 3rem)',
                   lineHeight: 1.1,
@@ -188,7 +188,7 @@ export default function ProductDetail() {
               <div className="flex items-baseline gap-4 mb-8">
                 <span
                   style={{
-                    fontFamily: '"DM Sans"',
+                    fontFamily: '\"Outfit\"',
                     fontWeight: 300,
                     fontSize: 'clamp(1.5rem, 3vw, 2.5rem)',
                     color: 'var(--color-text-primary)',
@@ -315,7 +315,7 @@ export default function ProductDetail() {
                       </div>
                       <div style={{ padding: '20px 20px 24px' }}>
                         <p className="eyebrow mb-1">{rel.categorySlug.replace(/-/g, ' ')}</p>
-                        <p style={{ fontFamily: '"DM Serif Display", Georgia, serif', fontSize: '1rem', color: 'var(--color-text-primary)', lineHeight: 1.2, marginBottom: '8px' }}>
+                        <p style={{ fontFamily: '\"Space Grotesk\", system-ui, sans-serif', fontSize: '1rem', color: 'var(--color-text-primary)', lineHeight: 1.2, marginBottom: '8px' }}>
                           {rel.name}
                         </p>
                         <p style={{ fontWeight: 300, color: 'var(--color-text-secondary)', fontSize: '0.9rem' }}>

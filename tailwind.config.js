@@ -4,18 +4,39 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg:      '#0d0d0d',
-        surface: '#141414',
-        'text-primary':   '#f5f5f3',
-        'text-secondary': 'rgba(245,245,243,0.5)',
-        'text-muted':     'rgba(245,245,243,0.3)',
-        border:           'rgba(255,255,255,0.08)',
-        'border-hover':   'rgba(255,255,255,0.2)',
-        'border-subtle':  'rgba(255,255,255,0.06)',
+        bg: '#161618',
+        'bg-light': '#F8F9FA',
+        surface: '#1E1E20',
+        'surface-light': '#FFFFFF',
+        
+        primary: {
+          DEFAULT: '#D4AF37',
+          hover: '#C39F2D',
+          light: '#FDF8EC',
+        },
+        
+        accent: {
+          cyan: '#06b6d4',
+          emerald: '#10b981',
+          purple: '#8b5cf6',
+          orange: '#f97316',
+        },
+        
+        'text-primary': '#f5f5f3',
+        'text-secondary': 'rgba(245,245,243,0.7)',
+        'text-muted': 'rgba(245,245,243,0.4)',
+        'text-primary-light': '#171717',
+        'text-secondary-light': '#525252',
+        'text-muted-light': '#a3a3a3',
+        
+        border: 'rgba(255,255,255,0.08)',
+        'border-hover': 'rgba(255,255,255,0.2)',
+        'border-subtle': 'rgba(255,255,255,0.06)',
+        'border-light': 'rgba(0,0,0,0.08)',
       },
       fontFamily: {
-        sans:    ['"DM Sans"', 'system-ui', 'sans-serif'],
-        display: ['"DM Serif Display"', 'Georgia', 'serif'],
+        sans:    ['"Outfit"', 'system-ui', 'sans-serif'],
+        display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         'hero':    ['clamp(3rem, 8vw, 7rem)',   { lineHeight: '0.95', letterSpacing: '-0.03em' }],
@@ -40,7 +61,14 @@ export default {
         '2xl': '1536px',
       },
       borderRadius: {
-        DEFAULT: '0',
+        'sm': '0.125rem',
+        DEFAULT: '0.25rem',
+        'md': '0.375rem',
+        'lg': '0.4rem',
+        'xl': '0.5rem',
+        '2xl': '0.6rem',
+        '3xl': '0.75rem',
+        full: '9999px',
         none: '0',
       },
       keyframes: {

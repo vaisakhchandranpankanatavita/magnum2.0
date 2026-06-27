@@ -34,7 +34,7 @@ export function CartDrawer() {
         >
           <p
             style={{
-              fontFamily: '"DM Sans", system-ui, sans-serif',
+              fontFamily: '\"Outfit\", system-ui, sans-serif',
               fontSize: '0.8rem',
               fontWeight: 500,
               letterSpacing: '0.15em',

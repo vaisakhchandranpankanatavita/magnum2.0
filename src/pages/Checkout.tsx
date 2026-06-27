@@ -50,8 +50,8 @@ export default function Checkout() {
         noindex
       />
 
-      <Container className="py-8 lg:py-12">
-        <h1 className="font-display font-bold text-fluid-3xl text-neutral-800 mb-8">Checkout</h1>
+      <Container className="py-8 lg:py-12 bg-bg min-h-screen">
+        <h1 className="font-display font-bold text-fluid-3xl text-text-primary mb-8">Checkout</h1>
 
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
           {/* Form */}
@@ -60,12 +60,12 @@ export default function Checkout() {
               <CheckoutForm onSubmit={handleFormSubmit} isSubmitting={false} />
             ) : (
               <div className="space-y-6">
-                <div className="bg-green-50 border border-green-200 rounded-xl p-4">
-                  <p className="text-sm font-medium text-green-800">Shipping to: {shippingData.fullName}</p>
-                  <p className="text-sm text-green-700">{shippingData.addressLine1}, {shippingData.city}, {shippingData.state} — {shippingData.pincode}</p>
+                <div className="bg-primary/10 border border-primary/20 rounded-xl p-4">
+                  <p className="text-sm font-medium text-primary">Shipping to: {shippingData.fullName}</p>
+                  <p className="text-sm text-text-secondary">{shippingData.addressLine1}, {shippingData.city}, {shippingData.state} — {shippingData.pincode}</p>
                   <button
                     onClick={() => setShippingData(null)}
-                    className="text-xs text-green-600 underline mt-1"
+                    className="text-xs text-primary underline mt-1"
                   >
                     Edit address
                   </button>
