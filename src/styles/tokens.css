@@ -1,0 +1,30 @@
+:root {
+  /* Backgrounds — lifted from near-black to deep charcoal */
+  --color-bg: #111214;
+  --color-surface: #1a1c1f;
+
+  /* Borders */
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-border-hover: rgba(255, 255, 255, 0.25);
+  --color-border-subtle: rgba(255, 255, 255, 0.07);
+
+  /* Text — brighter for better readability */
+  --color-text-primary: #f0efed;
+  --color-text-secondary: rgba(240, 239, 237, 0.72);
+  --color-text-muted: rgba(240, 239, 237, 0.5);
+
+  /* Spacing */
+  --section-padding: 80px;
+  --container-max: 1200px;
+  --container-px: 48px;
+  --card-padding: 32px;
+  --gap-base: 24px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --section-padding: 56px;
+    --container-px: 20px;
+    --card-padding: 20px;
+  }
+}

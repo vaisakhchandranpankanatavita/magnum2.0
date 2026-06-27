@@ -1,0 +1,53 @@
+@import './styles/tokens.css';
+@import './styles/typography.css';
+@import './styles/components.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    border-radius: 0 !important;
+  }
+
+  html {
+    overflow-x: clip;
+    /* Glide smoothly between sections instead of jumping. */
+    scroll-behavior: smooth;
+    /* Offset section tops so they don't land under the 64px sticky navbar. */
+    scroll-padding-top: 64px;
+  }
+
+  *:focus-visible {
+    outline: 1px solid rgba(255, 255, 255, 0.4);
+    outline-offset: 2px;
+  }
+}
+
+/* Full-screen sections — each fills the viewport below the 64px navbar.
+   Content is vertically centred so sparse sections still feel full and
+   balanced. min-height (not height) lets taller content grow instead of
+   cropping. */
+.snap-section {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Desktop: lock scrolling to one section per gesture.
+   `mandatory` makes the window snap perfectly to each section, and
+   `scroll-snap-stop: always` prevents a single fling from skipping past one.
+   Combined with scroll-behavior: smooth, the page glides to the next section.
+   Gated to large screens — on mobile, sections stack taller than the viewport
+   and mandatory snap would trap content, so phones scroll naturally. */
+@media (min-width: 1024px) {
+  html {
+    scroll-snap-type: y mandatory;
+  }
+  .snap-section {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
