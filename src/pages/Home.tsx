@@ -13,7 +13,7 @@ import { CTASection } from '@/components/home/CTASection'
 
 export default function Home() {
   return (
-    <div className="page-enter relative bg-bg overflow-x-hidden">
+    <div className="page-enter relative text-text-primary">
       {/* Animated Background Layer */}
       <div className="fixed inset-0 z-0 pointer-events-none">
         {/* Subtle moving grid */}
@@ -54,8 +54,13 @@ export default function Home() {
         <FeaturesSection />
         <ProcessSection />
         <ProductsPreview />
-        <ApplicationsSection />
-        <TrustSection />
+        
+        {/* Combined Applications & Trust Section to fit on one screen */}
+        <section className="snap-section flex flex-col justify-center bg-animate-2" style={{ minHeight: 'calc(100vh - 64px)' }}>
+          <ApplicationsSection />
+          <TrustSection />
+        </section>
+        
         <TestimonialSection />
         <FAQSection />
         <CTASection />

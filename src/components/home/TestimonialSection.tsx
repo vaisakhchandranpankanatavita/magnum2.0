@@ -21,12 +21,18 @@ const testimonials = [
     quote: 'What impressed me most is the after-sales support. Directly dealing with the manufacturer in Kochi means zero downtime for spare parts.',
     rating: 5,
   },
+  {
+    name: 'Dr. Sreedhar Menon',
+    role: 'Agriculture Scientist, ICAR',
+    quote: 'We use the Magnum Freeze Dryer for our research samples. The precision control and build quality match imported units that cost three times as much.',
+    rating: 5,
+  },
 ]
 
 export function TestimonialSection() {
   return (
     <section
-      className="snap-section theme-dark text-text-primary bg-bg"
+      className="snap-section theme-dark text-text-primary bg-animate-3"
       style={{
         padding: 'var(--section-padding) var(--container-px)',
         borderTop: '1px solid rgba(0,0,0,0.04)',
@@ -46,7 +52,7 @@ export function TestimonialSection() {
         </ScrollReveal>
 
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-3 gap-8"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '0px' }}

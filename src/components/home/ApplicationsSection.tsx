@@ -17,9 +17,10 @@ const applications = [
 export function ApplicationsSection() {
   return (
     <section
-      className="snap-section bg-bg"
+      className=""
       style={{
-        padding: 'var(--section-padding) var(--container-px)',
+        padding: 'var(--section-padding) var(--container-px) calc(var(--section-padding) / 2)',
+        borderTop: '1px solid var(--color-border-subtle)',
       }}
     >
       <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto' }}>

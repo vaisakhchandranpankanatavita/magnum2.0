@@ -18,7 +18,7 @@ export function ContextSection() {
   return (
     <section
       ref={ref}
-      className="snap-section relative overflow-hidden"
+      className="snap-section relative overflow-hidden bg-animate-1"
       style={{
         padding: 'var(--section-padding) var(--container-px)',
       }}
@@ -62,7 +62,19 @@ export function ContextSection() {
             >
               "We build the machines that feed families and hatch futures — right here in Kochi."
             </blockquote>
-            <div className="w-24 h-1 bg-primary mt-10 rounded-full opacity-60"></div>
+            <div className="w-24 h-1 bg-primary mt-10 mb-10 rounded-full opacity-60"></div>
+            
+            <p className="text-text-secondary text-lg leading-relaxed mb-8 max-w-lg">
+              Our engineering philosophy is rooted in practical utility. We understand that a farmer's livelihood depends on the reliability of their equipment. That's why every Magnum product is over-engineered for durability and designed for absolute ease of use.
+            </p>
+            
+            <div className="mt-12 w-full max-w-md overflow-hidden rounded-xl shadow-lg border border-border">
+              <img 
+                src="/images/magnum_incubator_pro.png" 
+                alt="Magnum Build Quality" 
+                className="w-full h-auto object-cover transition-all duration-700 hover:scale-105" 
+              />
+            </div>
           </ScrollReveal>
 
           {/* Right: body + stat cells — slides in from right */}
@@ -70,9 +82,9 @@ export function ContextSection() {
             <ScrollReveal variant="right" delay={0.1}>
               <div className="mb-10 w-full overflow-hidden border border-border shadow-2xl relative">
                 <img 
-                  src="/images/magnum_500_real.jpg" 
+                  src="/images/magnum_3_door_dehydrator_pro.png" 
                   alt="Magnum Incubators" 
-                  className="w-full h-[280px] object-cover object-center grayscale hover:grayscale-0 transition-all duration-700" 
+                  className="w-full h-[400px] object-cover object-center transition-all duration-700 hover:scale-105" 
                 />
                 <div className="absolute inset-0 bg-primary/10 mix-blend-overlay pointer-events-none"></div>
               </div>

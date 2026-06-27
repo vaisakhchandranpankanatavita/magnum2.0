@@ -9,8 +9,46 @@
 @layer base {
   /* Removed border-radius 0 for a softer modern look */
 
+  @keyframes gradient-shift-1 {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  @keyframes gradient-shift-2 {
+    0% { background-position: 100% 0%; }
+    50% { background-position: 0% 100%; }
+    100% { background-position: 100% 0%; }
+  }
+
+  .bg-animate-1 {
+    /* Warm, premium cream to soft gold shift */
+    background: linear-gradient(-45deg, #FFFCF5, #FDF8E8, #FFFFFF, #FAF7F0);
+    background-size: 400% 400%;
+    animation: gradient-shift-1 15s ease infinite;
+  }
+
+  .bg-animate-2 {
+    /* Clean, tech-focused very soft blue/grey shift */
+    background: linear-gradient(120deg, #FFFFFF, #F1F5F9, #F8FAFC, #F3F4F6);
+    background-size: 300% 300%;
+    animation: gradient-shift-2 18s ease infinite;
+  }
+
+  .bg-animate-3 {
+    /* Soft, elegant neutral-warm shift */
+    background: linear-gradient(to right, #FFFBF5, #FEF8F9, #FFFFFF, #FFFDF8);
+    background-size: 200% auto;
+    animation: gradient-shift-1 14s linear infinite;
+  }
+
+  .bg-animate-primary {
+    background: linear-gradient(135deg, var(--color-primary), #D4AF37, #b59226, var(--color-primary));
+    background-size: 300% 300%;
+    animation: gradient-shift-2 15s ease infinite;
+  }
+
   html {
-    overflow-x: clip;
     /* Glide smoothly between sections instead of jumping. */
     scroll-behavior: smooth;
     /* Offset section tops so they don't land under the 64px sticky navbar. */
@@ -43,6 +81,7 @@
 @media (min-width: 1024px) {
   html {
     scroll-snap-type: y mandatory;
+    scroll-behavior: auto; /* Remove smooth to fix snap conflicts */
   }
   .snap-section {
     scroll-snap-align: start;

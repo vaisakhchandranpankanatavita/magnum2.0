@@ -27,7 +27,7 @@ export function FAQSection() {
 
   return (
     <section
-      className="snap-section bg-surface"
+      className="snap-section bg-animate-1"
       style={{
         padding: 'var(--section-padding) var(--container-px)',
       }}

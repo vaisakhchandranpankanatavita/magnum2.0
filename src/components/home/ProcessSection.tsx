@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { ScrollReveal } from '@/components/ui/ScrollReveal'
-import { Target, TrendingUp, ShieldCheck } from 'lucide-react'
+import { Target, TrendingUp, ShieldCheck, Headset } from 'lucide-react'
 
 const steps = [
   {
@@ -24,12 +24,19 @@ const steps = [
     colorClass: 'text-accent-purple',
     bgClass: 'bg-accent-purple/10',
   },
+  {
+    icon: Headset,
+    title: '24/7 Technical Support',
+    description: 'Direct manufacturer support means you never wait for answers. We provide video-call diagnostics and next-day parts dispatch.',
+    colorClass: 'text-primary',
+    bgClass: 'bg-primary/10',
+  },
 ]
 
 export function ProcessSection() {
   return (
     <section
-      className="snap-section bg-bg-light"
+      className="snap-section bg-animate-3"
       style={{
         padding: 'var(--section-padding) var(--container-px)',
         position: 'relative',
@@ -60,11 +67,11 @@ export function ProcessSection() {
               <div className="w-4 h-1 bg-primary/30 rounded-full" />
             </div>
             
-            <div className="mt-12 w-full max-w-sm overflow-hidden border border-border shadow-2xl relative">
+            <div className="mt-12 w-full max-w-lg overflow-hidden border border-border shadow-2xl relative rounded-xl">
               <img 
-                src="/images/magnum_chicks.png" 
+                src="/images/magnum_incubator_large_pro.png" 
                 alt="Magnum Results" 
-                className="w-full h-auto object-cover grayscale hover:grayscale-0 transition-all duration-700" 
+                className="w-full h-auto object-cover transition-all duration-700 hover:scale-105" 
               />
               <div className="absolute inset-0 bg-primary/5 mix-blend-overlay pointer-events-none"></div>
             </div>

@@ -1,27 +1,24 @@
 :root {
-  /* Backgrounds — Default to Light Minimal */
-  --color-bg: #FCFCFC;
-  --color-surface: #FFFFFF;
+  /* Backgrounds — Clean Crisp Light Theme */
+  --color-bg: #FFFFFF;
+  --color-surface: #F8F9FA;
 
   /* Borders */
-  --color-border: rgba(0, 0, 0, 0.08);
-  --color-border-hover: rgba(0, 0, 0, 0.2);
-  --color-border-subtle: rgba(0, 0, 0, 0.04);
+  --color-border: rgba(15, 23, 42, 0.08);
+  --color-border-hover: rgba(15, 23, 42, 0.2);
+  --color-border-subtle: rgba(15, 23, 42, 0.04);
 
-  /* Text — Default to crisp black */
-  --color-text-primary: #111111;
-  --color-text-secondary: rgba(17, 17, 17, 0.7);
-  --color-text-muted: rgba(17, 17, 17, 0.4);
+  /* Text — Slate Gray/Black */
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #334155;
+  --color-text-muted: #64748B;
 
   /* Spacing */
   --section-padding: 80px;
-  --container-max: 1200px;
+  --container-max: 1536px;
   --container-px: 48px;
   --card-padding: 32px;
   --gap-base: 24px;
-
-  /* Logo */
-  --logo-filter: invert(1);
 }
 
 /* Dark Theme Overrides for Dual-Tone Sections */
@@ -34,7 +31,6 @@
   --color-text-primary: #f0efed;
   --color-text-secondary: rgba(240, 239, 237, 0.72);
   --color-text-muted: rgba(240, 239, 237, 0.5);
-  --logo-filter: none;
 }
 
 @media (max-width: 768px) {

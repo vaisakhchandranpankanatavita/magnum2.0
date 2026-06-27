@@ -4,13 +4,12 @@ import { ScrollReveal } from '@/components/ui/ScrollReveal'
 export function CTASection() {
   return (
     <section
-      className="snap-section relative"
+      className="snap-section relative bg-animate-primary"
       style={{
-        background: 'var(--color-primary, #F59E0B)',
         padding: 'var(--section-padding) var(--container-px)',
       }}
     >
-      <div className="absolute inset-0 bg-gradient-to-br from-[#F59E0B] via-[#F59E0B] to-[#D97706] mix-blend-multiply opacity-90" />
+      {/* Background blend overlay removed as animation handles the colors */}
       <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', position: 'relative', zIndex: 10 }}>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
           {/* Left — slides from left */}

@@ -16,7 +16,7 @@ export function Hero() {
     <section
       ref={ref}
       className="snap-section relative overflow-hidden theme-dark text-text-primary"
-      style={{ height: 'calc(100vh - 64px)' }}
+      style={{ height: 'calc(100vh - 64px)', backgroundColor: '#111214' }}
     >
       {/* Parallax video layer */}
       <motion.div className="absolute inset-0 w-full h-full" style={{ y: videoY }}>

@@ -1,4 +1,4 @@
-import { Thermometer, Zap, ShieldCheck, Leaf } from 'lucide-react'
+import { Thermometer, Zap, ShieldCheck, Leaf, Activity, Wind } from 'lucide-react'
 import { ScrollReveal } from '@/components/ui/ScrollReveal'
 import { motion } from 'framer-motion'
 
@@ -30,13 +30,27 @@ const features = [
     body: 'Advanced insulation and smart power routing ensures minimum electricity consumption, making it highly cost-effective for 24/7 operation.',
     colorClass: 'text-accent-emerald',
     bgClass: 'bg-accent-emerald/10',
+  },
+  {
+    Icon: Activity,
+    title: 'Industrial Sensors',
+    body: 'Advanced solid-state sensors monitor temperature and humidity 100 times per second to prevent hot-spots and maintain ideal parameters.',
+    colorClass: 'text-accent-orange',
+    bgClass: 'bg-accent-orange/10',
+  },
+  {
+    Icon: Wind,
+    title: 'Automated Ventilation',
+    body: 'Intelligent exhaust systems automatically expel excess CO2 and regulate fresh air exchange based on real-time incubation metrics.',
+    colorClass: 'text-primary',
+    bgClass: 'bg-primary/10',
   }
 ]
 
 export function FeaturesSection() {
   return (
     <section
-      className="snap-section bg-bg"
+      className="snap-section bg-animate-2"
       style={{
         padding: 'var(--section-padding) var(--container-px)',
       }}
@@ -59,19 +73,18 @@ export function FeaturesSection() {
               </p>
             </ScrollReveal>
 
-            <ScrollReveal variant="up" delay={0.2} className="relative mt-auto w-full max-w-sm mx-auto lg:mx-0">
-              <div className="absolute inset-0 bg-accent-cyan/10 blur-[80px] rounded-full pointer-events-none"></div>
+            <ScrollReveal variant="up" delay={0.2} className="relative mt-auto w-full max-w-sm mx-auto lg:mx-0 overflow-hidden rounded-xl border border-border shadow-xl">
               <img 
-                src="/images/magnum_100_transparent.png" 
+                src="/images/magnum_100_studio.png" 
                 alt="Magnum Incubator Engineering" 
-                className="w-full h-auto object-contain relative z-10 drop-shadow-2xl scale-110 origin-bottom hover:scale-[1.15] transition-transform duration-700" 
+                className="w-full h-auto object-cover relative z-10 transition-transform duration-700 hover:scale-105" 
               />
             </ScrollReveal>
           </div>
 
           {/* Right: Feature Cards */}
           <motion.div
-            className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6"
+            className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: '0px' }}

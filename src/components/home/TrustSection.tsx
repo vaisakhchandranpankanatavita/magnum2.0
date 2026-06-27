@@ -4,19 +4,20 @@ const stats = [
   { num: '500+', label: 'Units sold', sub: 'Across India' },
   { num: '4.3 ★', label: 'Average rating', sub: 'IndiaMART verified' },
   { num: '1 yr', label: 'Warranty', sub: 'On every unit' },
+  { num: '24/7', label: 'Support', sub: 'Lifetime assistance' },
 ]
 
 export function TrustSection() {
   return (
     <section
-      className="snap-section theme-dark text-text-primary bg-bg"
+      className="theme-dark text-text-primary"
       style={{
-        padding: 'var(--section-padding) var(--container-px)',
+        padding: 'calc(var(--section-padding) / 2) var(--container-px) var(--section-padding)',
       }}
     >
       <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto' }}>
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-3 rounded-none border border-border bg-surface overflow-hidden"
+          className="grid grid-cols-1 md:grid-cols-4 rounded-none border border-border bg-surface overflow-hidden"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '0px' }}

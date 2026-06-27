@@ -22,10 +22,14 @@ export function Navbar() {
   const forceDark = isHome && !scrolled
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    const onScroll = (e: any) => {
+      const target = e?.target as HTMLElement
+      const scrollPos = window.scrollY || document.documentElement.scrollTop || (target && target.scrollTop) || 0
+      setScrolled(scrollPos > 40)
+    }
+    onScroll(null)
+    window.addEventListener('scroll', onScroll, { passive: true, capture: true })
+    return () => window.removeEventListener('scroll', onScroll, { capture: true })
   }, [])
 
   return (
@@ -37,12 +41,12 @@ export function Navbar() {
         )}
         style={{
           background: scrolled 
-            ? 'color-mix(in srgb, var(--color-bg) 85%, transparent)' 
+            ? 'color-mix(in srgb, var(--color-bg) 98%, transparent)' 
             : forceDark 
               ? 'transparent' 
-              : 'color-mix(in srgb, var(--color-bg) 50%, transparent)',
-          backdropFilter: (scrolled || !forceDark) ? 'blur(16px)' : 'none',
-          WebkitBackdropFilter: (scrolled || !forceDark) ? 'blur(16px)' : 'none',
+              : 'color-mix(in srgb, var(--color-bg) 80%, transparent)',
+          backdropFilter: (scrolled || !forceDark) ? 'blur(24px)' : 'none',
+          WebkitBackdropFilter: (scrolled || !forceDark) ? 'blur(24px)' : 'none',
           borderBottom: scrolled ? '1px solid var(--color-border)' : '1px solid transparent',
         }}
       >
@@ -50,17 +54,17 @@ export function Navbar() {
           className="flex items-center justify-between"
           style={{ padding: '0 var(--container-px)', height: '64px', width: '100%' }}
         >
-          {/* Logo — LEFT (adapts via CSS variable --logo-filter based on theme-dark) */}
+          {/* Logo — LEFT (adapts by switching images and blend modes) */}
           <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', flexShrink: 0 }}>
             <img
-              src="/logo-transparent.png"
+              src={forceDark ? "/logo-transparent.png" : "/logo.png"}
               alt="Magnum Innovations"
               style={{ 
                 height: '38px', 
                 width: 'auto', 
                 objectFit: 'contain',
-                filter: 'var(--logo-filter)',
-                transition: 'filter 0.3s ease'
+                mixBlendMode: forceDark ? 'normal' : 'multiply',
+                transition: 'all 0.3s ease'
               }}
             />
           </Link>

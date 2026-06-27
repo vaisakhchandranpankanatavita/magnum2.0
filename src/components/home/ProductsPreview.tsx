@@ -36,14 +36,47 @@ const featured = [
     image: '/images/magnum_dryer_transparent.png',
     specs: ['10–50 kg/hr', '40–100 °C', 'Tray dryer'],
   },
+  {
+    slug: 'magnum-150-egg-incubator',
+    name: 'Magnum 150',
+    subtitle: 'Egg Incubator',
+    price: 24000,
+    image: '/images/magnum_100_transparent.png',
+    specs: ['150 eggs', 'Auto turn', 'Precision control'],
+  },
+  {
+    slug: 'magnum-300-egg-incubator',
+    name: 'Magnum 300',
+    subtitle: 'Egg Incubator',
+    price: 32000,
+    image: '/images/magnum_500_transparent.png',
+    specs: ['300 eggs', 'Dual fan', 'Commercial grade'],
+  },
+  {
+    slug: 'magnum-fruit-dehydrator',
+    name: 'Fruit Dehydrator',
+    subtitle: 'Food Dehydrator',
+    price: 35000,
+    image: '/images/magnum_dryer_transparent.png',
+    specs: ['Stainless steel', 'Multi-tray', 'Timer control'],
+  },
+  {
+    slug: 'magnum-mini-incubator',
+    name: 'Magnum Mini',
+    subtitle: 'Hobby Incubator',
+    price: 8500,
+    image: '/images/magnum_70_transparent.png',
+    specs: ['30 eggs', 'Compact', 'Easy clean'],
+  },
 ]
 
 export function ProductsPreview() {
   return (
     <section
-      className="snap-section theme-dark bg-bg text-text-primary"
+      className="snap-section bg-animate-1 text-gray-900"
       style={{
         padding: 'var(--section-padding) var(--container-px)',
+        borderTop: '1px solid var(--color-border-subtle)'
       }}
     >
       <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto' }}>
@@ -55,10 +88,10 @@ export function ProductsPreview() {
                 FEATURED PRODUCTS
               </p>
               <h2
-                className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent-orange"
+                className="text-transparent bg-clip-text bg-gradient-to-r from-gray-900 to-gray-600"
                 style={{
                   fontFamily: '"Space Grotesk", system-ui, sans-serif',
-                  fontWeight: 600,
+                  fontWeight: 700,
                   fontSize: 'clamp(1.8rem, 4vw, 2.8rem)',
                   lineHeight: 1.1,
                   letterSpacing: '-0.02em',
@@ -94,10 +127,10 @@ export function ProductsPreview() {
                 visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.65, ease: [0.25, 0, 0, 1] } },
               }}
               whileHover={{ y: -6, transition: { duration: 0.22, ease: 'easeOut' } }}
-              className="bg-surface rounded-none border border-border shadow-md hover:shadow-2xl hover:border-primary/40 transition-all overflow-hidden flex flex-col"
+              className="bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-gray-200 transition-all overflow-hidden flex flex-col"
             >
               {/* Product image */}
-              <div className="bg-surface-light/5" style={{ aspectRatio: '4/3', overflow: 'hidden', borderBottom: '1px solid var(--color-border)' }}>
+              <div className="bg-gray-50/50 relative" style={{ aspectRatio: '4/3', overflow: 'hidden', borderBottom: '1px solid rgba(0,0,0,0.04)' }}>
                 {p.image ? (
                   <motion.img
                     src={p.image}
