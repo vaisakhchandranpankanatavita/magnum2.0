@@ -4,10 +4,10 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: '#161618',
-        'bg-light': '#F8F9FA',
-        surface: '#1E1E20',
-        'surface-light': '#FFFFFF',
+        bg: 'var(--color-bg)',
+        'bg-light': 'var(--color-bg)',
+        surface: 'var(--color-surface)',
+        'surface-light': 'var(--color-surface)',
         
         primary: {
           DEFAULT: '#D4AF37',
@@ -22,17 +22,17 @@ export default {
           orange: '#f97316',
         },
         
-        'text-primary': '#f5f5f3',
-        'text-secondary': 'rgba(245,245,243,0.7)',
-        'text-muted': 'rgba(245,245,243,0.4)',
-        'text-primary-light': '#171717',
-        'text-secondary-light': '#525252',
-        'text-muted-light': '#a3a3a3',
+        'text-primary': 'var(--color-text-primary)',
+        'text-secondary': 'var(--color-text-secondary)',
+        'text-muted': 'var(--color-text-muted)',
+        'text-primary-light': 'var(--color-text-primary)',
+        'text-secondary-light': 'var(--color-text-secondary)',
+        'text-muted-light': 'var(--color-text-muted)',
         
-        border: 'rgba(255,255,255,0.08)',
-        'border-hover': 'rgba(255,255,255,0.2)',
-        'border-subtle': 'rgba(255,255,255,0.06)',
-        'border-light': 'rgba(0,0,0,0.08)',
+        border: 'var(--color-border)',
+        'border-hover': 'var(--color-border-hover)',
+        'border-subtle': 'var(--color-border-subtle)',
+        'border-light': 'var(--color-border)',
       },
       fontFamily: {
         sans:    ['"Outfit"', 'system-ui', 'sans-serif'],

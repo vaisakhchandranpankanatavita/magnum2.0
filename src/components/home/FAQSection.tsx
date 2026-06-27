@@ -51,7 +51,7 @@ export function FAQSection() {
             return (
               <ScrollReveal key={i} variant="up" delay={i * 0.1}>
                 <div
-                  className="bg-bg border border-border rounded-2xl overflow-hidden transition-colors"
+                  className="bg-bg border border-border rounded-none overflow-hidden transition-colors"
                   style={{ borderColor: isOpen ? 'var(--color-primary)' : '' }}
                 >
                   <button

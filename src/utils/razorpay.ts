@@ -1,6 +1,4 @@
-// NOTE: Razorpay Standard Checkout (client-only mode).
-// Production deployments must add a backend to create orders and verify
-// payment signatures via Razorpay's HMAC-SHA256 webhook.
+// Razorpay Integration with Backend Order Creation
 
 declare global {
   interface Window {
@@ -15,6 +13,7 @@ interface RazorpayOptions {
   name: string
   description?: string
   image?: string
+  order_id?: string // Added order_id for backend integration
   prefill?: {
     name?: string
     email?: string
@@ -62,30 +61,49 @@ export interface CheckoutOptions {
   amount: number
   customer: { name: string; email: string; contact: string }
   description?: string
-  onSuccess: (paymentId: string) => void
+  onSuccess: (paymentId: string, orderId?: string) => void
   onFailure: () => void
 }
 
-export function openRazorpayCheckout(opts: CheckoutOptions): void {
-  const rzp = new window.Razorpay({
-    key: import.meta.env.VITE_RAZORPAY_KEY_ID as string,
-    amount: opts.amount * 100,
-    currency: 'INR',
-    name: 'Magnum Innovations',
-    description: opts.description ?? 'Order Payment',
-    image: '/favicon.svg',
-    prefill: {
-      name: opts.customer.name,
-      email: opts.customer.email,
-      contact: opts.customer.contact,
-    },
-    theme: { color: '#ed8413' },
-    handler: (response) => {
-      opts.onSuccess(response.razorpay_payment_id)
-    },
-    modal: {
-      ondismiss: opts.onFailure,
-    },
-  })
-  rzp.open()
+export async function openRazorpayCheckout(opts: CheckoutOptions): Promise<void> {
+  try {
+    // 1. Create order on the backend
+    const res = await fetch('http://localhost:3001/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ amount: opts.amount })
+    });
+    
+    if (!res.ok) throw new Error('Failed to create backend order');
+    
+    const order = await res.json();
+
+    // 2. Initialize Razorpay with the order_id
+    const rzp = new window.Razorpay({
+      key: 'rzp_test_YourTestKeyHere', // Replace with import.meta.env.VITE_RAZORPAY_KEY_ID in production
+      amount: order.amount,
+      currency: order.currency,
+      name: 'Magnum Innovations',
+      description: opts.description ?? 'Order Payment (EMI Options Available)',
+      order_id: order.id, // Securely ties the payment to the backend order
+      image: '/favicon.svg',
+      prefill: {
+        name: opts.customer.name,
+        email: opts.customer.email,
+        contact: opts.customer.contact,
+      },
+      theme: { color: '#ed8413' },
+      handler: (response) => {
+        opts.onSuccess(response.razorpay_payment_id, response.razorpay_order_id)
+      },
+      modal: {
+        ondismiss: opts.onFailure,
+      },
+    })
+    
+    rzp.open()
+  } catch (err) {
+    console.error('Checkout error:', err)
+    opts.onFailure()
+  }
 }

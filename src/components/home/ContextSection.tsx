@@ -18,7 +18,7 @@ export function ContextSection() {
   return (
     <section
       ref={ref}
-      className="snap-section relative overflow-hidden bg-bg-light"
+      className="snap-section relative overflow-hidden"
       style={{
         padding: 'var(--section-padding) var(--container-px)',
       }}
@@ -48,7 +48,7 @@ export function ContextSection() {
           <ScrollReveal variant="left">
             <p className="eyebrow mb-8 text-primary font-bold tracking-widest">OUR STORY</p>
             <blockquote
-              className="text-transparent bg-clip-text bg-gradient-to-br from-text-primary-light to-accent-orange"
+              className="text-text-primary"
               style={{
                 fontFamily: '"Space Grotesk", system-ui, sans-serif',
                 fontWeight: 600,
@@ -68,17 +68,25 @@ export function ContextSection() {
           {/* Right: body + stat cells — slides in from right */}
           <div>
             <ScrollReveal variant="right" delay={0.1}>
-              <p className="text-text-secondary-light text-lg leading-relaxed mb-6">
+              <div className="mb-10 w-full overflow-hidden border border-border shadow-2xl relative">
+                <img 
+                  src="/images/magnum_500_real.jpg" 
+                  alt="Magnum Incubators" 
+                  className="w-full h-[280px] object-cover object-center grayscale hover:grayscale-0 transition-all duration-700" 
+                />
+                <div className="absolute inset-0 bg-primary/10 mix-blend-overlay pointer-events-none"></div>
+              </div>
+              <p className="text-text-secondary text-lg leading-relaxed mb-6">
                 Magnum Innovations started with one clear idea: Indian poultry farmers and food processors deserved reliable, precision-built equipment at an honest price — not expensive imports with slow support.
               </p>
-              <p className="text-text-secondary-light text-lg leading-relaxed mb-12">
+              <p className="text-text-secondary text-lg leading-relaxed mb-12">
                 Since 2019 we have designed and manufactured fully automatic egg incubators, multi-tray food dehydrators, and essential poultry accessories from our facility in Kochi, Kerala. Every unit ships with a warranty and direct-from-manufacturer support.
               </p>
             </ScrollReveal>
 
             {/* Stat cells — stagger up */}
             <motion.div
-              className="grid grid-cols-2 rounded-2xl border border-border-light overflow-hidden bg-surface-light"
+              className="grid grid-cols-2 rounded-none border border-border overflow-hidden bg-surface"
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: '0px' }}
@@ -98,7 +106,7 @@ export function ContextSection() {
                   }}
                 >
                   <p
-                    className="text-text-primary-light"
+                    className="text-primary"
                     style={{
                       fontFamily: '"Space Grotesk", system-ui, sans-serif',
                       fontSize: 'clamp(1.5rem, 3vw, 2.5rem)',

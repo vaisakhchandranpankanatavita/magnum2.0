@@ -59,6 +59,15 @@ export function ProcessSection() {
               <div className="w-16 h-1 bg-primary rounded-full" />
               <div className="w-4 h-1 bg-primary/30 rounded-full" />
             </div>
+            
+            <div className="mt-12 w-full max-w-sm overflow-hidden border border-border shadow-2xl relative">
+              <img 
+                src="/images/magnum_chicks.png" 
+                alt="Magnum Results" 
+                className="w-full h-auto object-cover grayscale hover:grayscale-0 transition-all duration-700" 
+              />
+              <div className="absolute inset-0 bg-primary/5 mix-blend-overlay pointer-events-none"></div>
+            </div>
           </ScrollReveal>
 
           {/* Right Steps */}

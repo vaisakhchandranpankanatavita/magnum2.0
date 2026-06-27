@@ -15,8 +15,8 @@ export function Hero() {
   return (
     <section
       ref={ref}
-      className="snap-section relative overflow-hidden"
-      style={{ height: 'calc(100vh - 64px)', background: 'var(--color-bg)' }}
+      className="snap-section relative overflow-hidden theme-dark text-text-primary"
+      style={{ height: 'calc(100vh - 64px)' }}
     >
       {/* Parallax video layer */}
       <motion.div className="absolute inset-0 w-full h-full" style={{ y: videoY }}>
@@ -94,7 +94,7 @@ export function Hero() {
                   fontFamily: '\"Space Grotesk\", system-ui, sans-serif',
                   fontWeight: 200,
                   fontSize: 'clamp(6rem, 15vw, 12rem)',
-                  color: 'rgba(245,245,243,0.04)',
+                  color: 'var(--color-border-subtle)',
                   userSelect: 'none',
                 }}
                 aria-hidden
@@ -119,7 +119,7 @@ export function Hero() {
           </div>
 
           {/* Stats bar — anchored to bottom */}
-          <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+          <div style={{ borderTop: '1px solid var(--color-border)' }}>
             <div className="grid grid-cols-3">
               {[
                 { num: '5+', label: 'Years' },
@@ -129,7 +129,7 @@ export function Hero() {
                 <div
                   key={s.label}
                   className="stat-cell"
-                  style={{ borderRight: i < 2 ? '1px solid rgba(255,255,255,0.08)' : 'none', padding: 'clamp(14px, 3vh, 28px) 0' }}
+                  style={{ borderRight: i < 2 ? '1px solid var(--color-border)' : 'none', padding: 'clamp(14px, 3vh, 28px) 0' }}
                 >
                   <p style={{ fontFamily: '\"Space Grotesk\", system-ui, sans-serif', fontSize: '2rem', fontWeight: 300, color: 'var(--color-text-primary)', lineHeight: 1 }}>
                     {s.num}

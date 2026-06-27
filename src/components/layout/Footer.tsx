@@ -24,7 +24,7 @@ const linkStyle: React.CSSProperties = {
 
 export function Footer() {
   return (
-    <footer style={{ background: '#0d0d0d', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+    <footer className="theme-dark text-text-primary" style={{ background: '#0d0d0d', borderTop: '1px solid var(--color-border)' }}>
       {/* Main grid */}
       <div
         style={{
@@ -94,7 +94,7 @@ export function Footer() {
         </div>
 
         {/* Bottom rule + copyright */}
-        <div style={{ borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: '24px' }}>
+        <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: '24px' }}>
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
             <p style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)', fontWeight: 300 }}>
               © {new Date().getFullYear()} Magnum Innovations. All rights reserved.

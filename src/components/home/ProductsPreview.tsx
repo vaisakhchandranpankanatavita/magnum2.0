@@ -41,7 +41,7 @@ const featured = [
 export function ProductsPreview() {
   return (
     <section
-      className="snap-section bg-bg"
+      className="snap-section theme-dark bg-bg text-text-primary"
       style={{
         padding: 'var(--section-padding) var(--container-px)',
       }}
@@ -94,7 +94,7 @@ export function ProductsPreview() {
                 visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.65, ease: [0.25, 0, 0, 1] } },
               }}
               whileHover={{ y: -6, transition: { duration: 0.22, ease: 'easeOut' } }}
-              className="bg-surface rounded-2xl border border-border shadow-md hover:shadow-2xl hover:border-primary/40 transition-all overflow-hidden flex flex-col"
+              className="bg-surface rounded-none border border-border shadow-md hover:shadow-2xl hover:border-primary/40 transition-all overflow-hidden flex flex-col"
             >
               {/* Product image */}
               <div className="bg-surface-light/5" style={{ aspectRatio: '4/3', overflow: 'hidden', borderBottom: '1px solid var(--color-border)' }}>
@@ -141,7 +141,7 @@ export function ProductsPreview() {
                   {p.specs.map(s => (
                     <span
                       key={s}
-                      className="bg-primary/10 text-primary border border-primary/20 rounded-md"
+                      className="bg-primary/10 text-primary border border-primary/20 rounded-none"
                       style={{
                         fontSize: '0.7rem',
                         padding: '4px 10px',

@@ -4,16 +4,16 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid var(--color-border-hover);
   background: transparent;
   color: var(--color-text-primary);
   padding: 11px 28px;
   font-family: 'DM Sans', system-ui, sans-serif;
   font-size: 0.72rem;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  border-radius: 9999px;
+  border-radius: 0; /* Sharp design */
   cursor: pointer;
   text-decoration: none;
   transition: all 0.3s ease;
@@ -22,8 +22,8 @@
 }
 
 .btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.6);
+  background: var(--color-border-subtle);
+  border-color: var(--color-text-primary);
   transform: translateY(-1px);
 }
 
@@ -40,7 +40,7 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  border-radius: 9999px;
+  border-radius: 0; /* Sharp design */
   cursor: pointer;
   text-decoration: none;
   transition: all 0.3s ease;
@@ -64,7 +64,7 @@
 .card-dark {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 16px;
+  border-radius: 0; /* Sharp design */
   padding: var(--card-padding);
   transition: all 0.3s ease;
   box-shadow: 0 4px 24px rgba(0,0,0,0.2);
@@ -80,11 +80,11 @@
 .spec-tag {
   display: inline-flex;
   align-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--color-border-hover);
   padding: 4px 10px;
   font-family: 'DM Sans', system-ui, sans-serif;
   font-size: 0.68rem;
-  font-weight: 400;
+  font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.09em;
   color: var(--color-text-secondary);
@@ -94,7 +94,7 @@
 /* ── Section rule divider ────────────────────────────────────────────── */
 .section-rule {
   border: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--color-border);
   margin: 0;
 }
 
@@ -118,16 +118,16 @@
   border-right: none;
 }
 
-/* ── Form inputs (dark underline style) ─────────────────────────────── */
+/* ── Form inputs ─────────────────────────────── */
 .input-dark {
   width: 100%;
   background: transparent;
   border: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid var(--color-border-hover);
   border-radius: 4px 4px 0 0;
   color: var(--color-text-primary);
   font-family: 'DM Sans', system-ui, sans-serif;
-  font-weight: 300;
+  font-weight: 400;
   font-size: 1rem;
   padding: 12px 0;
   outline: none;
@@ -139,7 +139,7 @@
 }
 
 .input-dark:focus {
-  border-bottom-color: rgba(255, 255, 255, 0.5);
+  border-bottom-color: var(--color-text-primary);
 }
 
 /* ── Page enter animation ────────────────────────────────────────────── */

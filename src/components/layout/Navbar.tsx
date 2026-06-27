@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useCart } from '@/context/CartContext'
 import clsx from 'clsx'
 
@@ -14,6 +14,12 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const { itemCount, openDrawer } = useCart()
+  const location = useLocation()
+  
+  // Is it the homepage with the dark hero video at the top?
+  const isHome = location.pathname === '/'
+  // Should we force dark mode for the navbar? (Only on home page when NOT scrolled)
+  const forceDark = isHome && !scrolled
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -25,24 +31,37 @@ export function Navbar() {
   return (
     <>
       <header
-        className="sticky top-0 z-50 w-full transition-all duration-300"
+        className={clsx(
+          "sticky top-0 z-50 w-full transition-all duration-300 text-text-primary",
+          forceDark && "theme-dark"
+        )}
         style={{
-          background: scrolled ? 'rgba(13,13,13,0.88)' : 'transparent',
-          backdropFilter: scrolled ? 'blur(14px)' : 'none',
-          WebkitBackdropFilter: scrolled ? 'blur(14px)' : 'none',
-          borderBottom: scrolled ? '1px solid rgba(255,255,255,0.06)' : '1px solid transparent',
+          background: scrolled 
+            ? 'color-mix(in srgb, var(--color-bg) 85%, transparent)' 
+            : forceDark 
+              ? 'transparent' 
+              : 'color-mix(in srgb, var(--color-bg) 50%, transparent)',
+          backdropFilter: (scrolled || !forceDark) ? 'blur(16px)' : 'none',
+          WebkitBackdropFilter: (scrolled || !forceDark) ? 'blur(16px)' : 'none',
+          borderBottom: scrolled ? '1px solid var(--color-border)' : '1px solid transparent',
         }}
       >
         <div
           className="flex items-center justify-between"
-          style={{ padding: '0 var(--container-px)', height: '64px', maxWidth: 'var(--container-max)', margin: '0 auto' }}
+          style={{ padding: '0 var(--container-px)', height: '64px', width: '100%' }}
         >
-          {/* Logo — LEFT (transparent PNG, works on dark navbar) */}
+          {/* Logo — LEFT (adapts via CSS variable --logo-filter based on theme-dark) */}
           <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', flexShrink: 0 }}>
             <img
               src="/logo-transparent.png"
               alt="Magnum Innovations"
-              style={{ height: '38px', width: 'auto', objectFit: 'contain' }}
+              style={{ 
+                height: '38px', 
+                width: 'auto', 
+                objectFit: 'contain',
+                filter: 'var(--logo-filter)',
+                transition: 'filter 0.3s ease'
+              }}
             />
           </Link>
 

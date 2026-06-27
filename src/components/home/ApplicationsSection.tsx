@@ -17,7 +17,7 @@ const applications = [
 export function ApplicationsSection() {
   return (
     <section
-      className="snap-section bg-bg-light"
+      className="snap-section bg-bg"
       style={{
         padding: 'var(--section-padding) var(--container-px)',
       }}
@@ -28,7 +28,7 @@ export function ApplicationsSection() {
             Built For Industry
           </p>
           <h2
-            className="section-headline text-text-primary-light mx-auto"
+            className="section-headline text-text-primary mx-auto"
             style={{ fontFamily: '"Space Grotesk", system-ui, sans-serif', maxWidth: '600px' }}
           >
             Applications that demand perfection.
@@ -38,7 +38,7 @@ export function ApplicationsSection() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {applications.map((app, i) => (
             <ScrollReveal key={i} variant={i === 0 ? 'left' : 'right'} delay={i * 0.1}>
-              <div className="relative group overflow-hidden rounded-3xl h-[400px] bg-surface-light border border-border-light shadow-md">
+              <div className="relative group overflow-hidden rounded-none h-[400px] bg-surface border border-border shadow-md">
                 <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors z-10" />
                 <motion.img
                   src={app.image}

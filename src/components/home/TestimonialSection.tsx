@@ -26,7 +26,7 @@ const testimonials = [
 export function TestimonialSection() {
   return (
     <section
-      className="snap-section bg-surface-light"
+      className="snap-section theme-dark text-text-primary bg-bg"
       style={{
         padding: 'var(--section-padding) var(--container-px)',
         borderTop: '1px solid rgba(0,0,0,0.04)',
@@ -38,7 +38,7 @@ export function TestimonialSection() {
             Testimonials
           </p>
           <h2
-            className="section-headline text-transparent bg-clip-text bg-gradient-to-br from-neutral-800 to-accent-orange mx-auto"
+            className="section-headline text-text-primary mx-auto"
             style={{ fontFamily: '"Space Grotesk", system-ui, sans-serif', maxWidth: '640px' }}
           >
             Don't just take our word for it.
@@ -60,7 +60,7 @@ export function TestimonialSection() {
                 visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.7, ease: [0.25, 0, 0, 1] } },
               }}
               whileHover={{ y: -8, transition: { duration: 0.3, ease: 'easeOut' } }}
-              className="bg-white p-8 rounded-xl shadow-sm border border-neutral-200 hover:shadow-xl transition-all flex flex-col justify-between"
+              className="bg-surface p-8 rounded-none shadow-sm border border-border hover:shadow-xl transition-all flex flex-col justify-between"
             >
               <div>
                 <div className="flex gap-1 mb-6 text-primary">
@@ -68,17 +68,17 @@ export function TestimonialSection() {
                     <Star key={idx} size={18} fill="currentColor" strokeWidth={0} />
                   ))}
                 </div>
-                <p className="text-neutral-700 text-[1.05rem] leading-relaxed italic mb-8">
+                <p className="text-text-secondary text-[1.05rem] leading-relaxed italic mb-8">
                   "{t.quote}"
                 </p>
               </div>
               <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">
+                <div className="w-10 h-10 rounded-none bg-primary/20 flex items-center justify-center text-primary font-bold">
                   {t.name.charAt(0)}
                 </div>
                 <div>
-                  <h4 className="font-bold text-neutral-900 text-sm">{t.name}</h4>
-                  <p className="text-[0.75rem] text-neutral-500 mt-0.5">{t.role}</p>
+                  <h4 className="font-bold text-text-primary text-sm">{t.name}</h4>
+                  <p className="text-[0.75rem] text-text-muted mt-0.5">{t.role}</p>
                 </div>
               </div>
             </motion.div>

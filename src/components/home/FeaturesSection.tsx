@@ -42,27 +42,41 @@ export function FeaturesSection() {
       }}
     >
       <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto' }}>
-        <ScrollReveal className="mb-12" variant="up">
-          <p className="eyebrow mb-6 text-primary font-bold tracking-widest">WHY MAGNUM?</p>
-          <h2
-            className="section-headline text-transparent bg-clip-text bg-gradient-to-br from-text-primary to-accent-cyan"
-            style={{ fontFamily: '"Space Grotesk", system-ui, sans-serif', maxWidth: '540px' }}
-          >
-            Engineering that earns your trust.
-          </h2>
-          <p className="mt-4 text-text-secondary max-w-2xl text-lg">
-            We don't just assemble parts; we engineer complete solutions. Our equipment is designed to eliminate guesswork, ensuring maximum hatch rates and perfect dehydration every single time.
-          </p>
-        </ScrollReveal>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          
+          {/* Left: Text & Image */}
+          <div className="lg:col-span-5 flex flex-col h-full justify-center">
+            <ScrollReveal variant="left">
+              <p className="eyebrow mb-6 text-primary font-bold tracking-widest">WHY MAGNUM?</p>
+              <h2
+                className="section-headline text-transparent bg-clip-text bg-gradient-to-br from-text-primary to-accent-cyan"
+                style={{ fontFamily: '"Space Grotesk", system-ui, sans-serif' }}
+              >
+                Engineering that earns your trust.
+              </h2>
+              <p className="mt-4 text-text-secondary text-lg mb-12">
+                We don't just assemble parts; we engineer complete solutions. Our equipment is designed to eliminate guesswork, ensuring maximum hatch rates and perfect dehydration every single time.
+              </p>
+            </ScrollReveal>
 
-        {/* Cards — scale up with stagger */}
-        <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '0px' }}
-          variants={{ visible: { transition: { staggerChildren: 0.15 } } }}
-        >
+            <ScrollReveal variant="up" delay={0.2} className="relative mt-auto w-full max-w-sm mx-auto lg:mx-0">
+              <div className="absolute inset-0 bg-accent-cyan/10 blur-[80px] rounded-full pointer-events-none"></div>
+              <img 
+                src="/images/magnum_100_transparent.png" 
+                alt="Magnum Incubator Engineering" 
+                className="w-full h-auto object-contain relative z-10 drop-shadow-2xl scale-110 origin-bottom hover:scale-[1.15] transition-transform duration-700" 
+              />
+            </ScrollReveal>
+          </div>
+
+          {/* Right: Feature Cards */}
+          <motion.div
+            className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: '0px' }}
+            variants={{ visible: { transition: { staggerChildren: 0.15 } } }}
+          >
           {features.map((f, i) => (
             <motion.div
               key={f.title}
@@ -71,10 +85,10 @@ export function FeaturesSection() {
                 visible: { opacity: 1, scale: 1, y: 0, transition: { duration: 0.65, ease: [0.25, 0, 0, 1] } },
               }}
               whileHover={{ y: -8, transition: { duration: 0.3, ease: 'easeOut' } }}
-              className="h-full bg-surface rounded-2xl p-8 border border-border hover:border-primary/40 transition-all cursor-default"
+              className="h-full bg-surface rounded-none p-8 border border-border hover:border-primary/40 transition-all cursor-default"
             >
               <div
-                className={`flex items-center justify-center mb-6 rounded-full ${f.bgClass} ${f.colorClass}`}
+                className={`flex items-center justify-center mb-6 rounded-none ${f.bgClass} ${f.colorClass}`}
                 style={{ width: '56px', height: '56px' }}
               >
                 <f.Icon size={28} strokeWidth={1.5} />
@@ -94,7 +108,8 @@ export function FeaturesSection() {
               <p className="text-text-secondary text-base leading-relaxed">{f.body}</p>
             </motion.div>
           ))}
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
     </section>
   )

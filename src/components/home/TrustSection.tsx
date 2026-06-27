@@ -9,14 +9,14 @@ const stats = [
 export function TrustSection() {
   return (
     <section
-      className="snap-section bg-bg"
+      className="snap-section theme-dark text-text-primary bg-bg"
       style={{
         padding: 'var(--section-padding) var(--container-px)',
       }}
     >
       <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto' }}>
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-3 rounded-2xl border border-border bg-surface overflow-hidden"
+          className="grid grid-cols-1 md:grid-cols-3 rounded-none border border-border bg-surface overflow-hidden"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '0px' }}
@@ -46,7 +46,7 @@ export function TrustSection() {
               >
                 {s.num}
               </p>
-              <p className="eyebrow mb-2">{s.label}</p>
+              <p className="eyebrow mb-2 text-primary">{s.label}</p>
               <p style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', fontWeight: 300, letterSpacing: '0.01em' }}>
                 {s.sub}
               </p>
