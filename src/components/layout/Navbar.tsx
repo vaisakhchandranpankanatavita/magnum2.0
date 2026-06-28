@@ -14,7 +14,7 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const { itemCount, openDrawer } = useCart()
-  const location = useLocation()
+  useLocation()
   
   // The user requested that the topbar text never turns white.
   // We will always use the default light theme (dark text) and ensure the background provides contrast.

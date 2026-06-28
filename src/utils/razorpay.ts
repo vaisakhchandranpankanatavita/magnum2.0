@@ -68,7 +68,8 @@ export interface CheckoutOptions {
 export async function openRazorpayCheckout(opts: CheckoutOptions): Promise<void> {
   try {
     // 1. Create order on the backend
-    const res = await fetch('http://localhost:3001/api/orders', {
+    const apiUrl = import.meta.env.VITE_API_URL ?? 'http://localhost:3001/api'
+    const res = await fetch(`${apiUrl}/orders`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ amount: opts.amount })
@@ -80,7 +81,7 @@ export async function openRazorpayCheckout(opts: CheckoutOptions): Promise<void>
 
     // 2. Initialize Razorpay with the order_id
     const rzp = new window.Razorpay({
-      key: 'rzp_test_YourTestKeyHere', // Replace with import.meta.env.VITE_RAZORPAY_KEY_ID in production
+      key: import.meta.env.VITE_RAZORPAY_KEY_ID,
       amount: order.amount,
       currency: order.currency,
       name: 'Magnum Innovations',

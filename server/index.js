@@ -3,14 +3,14 @@ import cors from 'cors';
 import Razorpay from 'razorpay';
 import db from './db.js';
 
-// Initialize Razorpay with Test keys
 const razorpay = new Razorpay({
-  key_id: 'rzp_test_YourTestKeyHere',
-  key_secret: 'YourTestSecretHere',
+  key_id: process.env.RAZORPAY_KEY_ID || '',
+  key_secret: process.env.RAZORPAY_KEY_SECRET || '',
 });
 
 const app = express();
-app.use(cors());
+const allowedOrigin = process.env.FRONTEND_URL || 'http://localhost:5173';
+app.use(cors({ origin: allowedOrigin }));
 app.use(express.json());
 
 // Helper to parse JSON from DB
@@ -119,7 +119,7 @@ app.post('/api/orders', async (req, res) => {
   }
 });
 
-const PORT = 3001;
+const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
-  console.log(`Backend API running on http://localhost:${PORT}`);
+  console.log(`Backend API running on port ${PORT}`);
 });

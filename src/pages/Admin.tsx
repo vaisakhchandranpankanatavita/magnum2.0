@@ -5,7 +5,7 @@ import type { Product } from '@/types'
 import { fetchProducts } from '@/hooks/useProducts'
 import { formatPrice } from '@/utils/formatPrice'
 
-const API_URL = 'http://localhost:3001/api'
+const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3001/api'
 
 export default function Admin() {
   const queryClient = useQueryClient()
@@ -50,7 +50,7 @@ export default function Admin() {
 
   return (
     <div className="bg-bg min-h-screen text-text-primary p-8 pt-24">
-      <SEO title="Admin Dashboard | Magnum" description="Admin management" noindex />
+      <SEO title="Admin Dashboard | Magnum" description="Admin management" canonicalPath="/admin" noindex />
       
       <div className="max-w-6xl mx-auto">
         <div className="flex justify-between items-center mb-8">

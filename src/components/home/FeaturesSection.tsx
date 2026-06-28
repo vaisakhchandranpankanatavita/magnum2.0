@@ -90,7 +90,7 @@ export function FeaturesSection() {
             viewport={{ once: true, margin: '0px' }}
             variants={{ visible: { transition: { staggerChildren: 0.15 } } }}
           >
-          {features.map((f, i) => (
+          {features.map((f) => (
             <motion.div
               key={f.title}
               variants={{
