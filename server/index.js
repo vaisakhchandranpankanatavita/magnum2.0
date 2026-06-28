@@ -1,7 +1,16 @@
+import crypto from 'crypto';
 import express from 'express';
 import cors from 'cors';
 import Razorpay from 'razorpay';
 import sql, { initDb } from './db.js';
+
+function parseCloudinaryUrl(url) {
+  if (!url) return null;
+  const m = url.match(/^cloudinary:\/\/(\d+):([^@]+)@(.+)$/);
+  if (!m) return null;
+  return { apiKey: m[1], apiSecret: m[2], cloudName: m[3] };
+}
+const cloudinaryConfig = parseCloudinaryUrl(process.env.CLOUDINARY_URL);
 
 await initDb();
 
@@ -11,8 +20,9 @@ const razorpay = new Razorpay({
 });
 
 const app = express();
-const allowedOrigin = process.env.FRONTEND_URL || 'http://localhost:5173';
-app.use(cors({ origin: allowedOrigin }));
+const allowedOrigins = (process.env.FRONTEND_URLS || 'http://localhost:5173,http://localhost:5174')
+  .split(',').map(s => s.trim());
+app.use(cors({ origin: (origin, cb) => cb(null, !origin || allowedOrigins.includes(origin)) }));
 app.use(express.json());
 
 const formatProduct = (row) => ({
@@ -123,6 +133,24 @@ app.post('/api/orders', async (req, res) => {
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
+});
+
+// POST generate Cloudinary signed upload params
+app.post('/api/cloudinary/sign', (req, res) => {
+  if (!cloudinaryConfig) return res.status(500).json({ error: 'Cloudinary not configured' });
+  const timestamp = Math.round(Date.now() / 1000);
+  const folder = 'magnum';
+  const paramsToSign = `folder=${folder}&timestamp=${timestamp}`;
+  const signature = crypto.createHash('sha1')
+    .update(paramsToSign + cloudinaryConfig.apiSecret)
+    .digest('hex');
+  res.json({
+    timestamp,
+    signature,
+    api_key: cloudinaryConfig.apiKey,
+    cloud_name: cloudinaryConfig.cloudName,
+    folder,
+  });
 });
 
 const PORT = process.env.PORT || 3001;

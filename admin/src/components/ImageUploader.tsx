@@ -1,38 +1,55 @@
 import { useState, useRef } from 'react'
 import clsx from 'clsx'
+import { API_URL } from '@/hooks/useProducts'
 
-const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME as string
-const UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET as string
+interface SignResponse {
+  timestamp: number
+  signature: string
+  api_key: string
+  cloud_name: string
+  folder: string
+}
 
 interface ImageUploaderProps {
   images: string[]
   onChange: (images: string[]) => void
+  className?: string
 }
 
-export default function ImageUploader({ images, onChange }: ImageUploaderProps) {
+export default function ImageUploader({ images, onChange, className }: ImageUploaderProps) {
   const [uploading, setUploading] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
 
   const upload = async (files: FileList) => {
-    if (!CLOUD_NAME || !UPLOAD_PRESET) {
-      alert('Cloudinary env vars not set (VITE_CLOUDINARY_CLOUD_NAME, VITE_CLOUDINARY_UPLOAD_PRESET)')
-      return
-    }
     setUploading(true)
-    const urls: string[] = []
-    for (const file of Array.from(files)) {
-      const fd = new FormData()
-      fd.append('file', file)
-      fd.append('upload_preset', UPLOAD_PRESET)
-      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, {
-        method: 'POST',
-        body: fd,
-      })
-      const data = await res.json() as { secure_url: string }
-      urls.push(data.secure_url)
+    try {
+      const signRes = await fetch(`${API_URL}/cloudinary/sign`, { method: 'POST' })
+      if (!signRes.ok) throw new Error('Failed to get upload signature')
+      const { timestamp, signature, api_key, cloud_name, folder } =
+        await signRes.json() as SignResponse
+
+      const urls: string[] = []
+      for (const file of Array.from(files)) {
+        const fd = new FormData()
+        fd.append('file', file)
+        fd.append('api_key', api_key)
+        fd.append('timestamp', String(timestamp))
+        fd.append('signature', signature)
+        fd.append('folder', folder)
+        const res = await fetch(`https://api.cloudinary.com/v1_1/${cloud_name}/image/upload`, {
+          method: 'POST',
+          body: fd,
+        })
+        if (!res.ok) throw new Error('Upload failed')
+        const data = await res.json() as { secure_url: string }
+        urls.push(data.secure_url)
+      }
+      onChange([...images, ...urls])
+    } catch (err) {
+      alert(err instanceof Error ? err.message : 'Upload failed')
+    } finally {
+      setUploading(false)
     }
-    onChange([...images, ...urls])
-    setUploading(false)
   }
 
   const remove = (index: number) => {
@@ -40,7 +57,7 @@ export default function ImageUploader({ images, onChange }: ImageUploaderProps) 
   }
 
   return (
-    <div className="space-y-3">
+    <div className={clsx('space-y-3', className)}>
       <div className="flex flex-wrap gap-3">
         {images.map((url, i) => (
           <div key={i} className="relative group w-24 h-24">
