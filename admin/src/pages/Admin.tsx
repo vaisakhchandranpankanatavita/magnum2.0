@@ -4,7 +4,11 @@ import type { Product } from '@/types'
 import { fetchProducts, API_URL } from '@/hooks/useProducts'
 import { formatPrice } from '@/utils/formatPrice'
 
-export default function Admin() {
+interface AdminProps {
+  onLogout: () => void
+}
+
+export default function Admin({ onLogout }: AdminProps) {
   const queryClient = useQueryClient()
   const { data: products = [], isLoading } = useQuery({
     queryKey: ['products', 'all'],
@@ -49,12 +53,20 @@ export default function Admin() {
             </h1>
             <p className="text-sm text-text-muted mt-1">Magnum Innovations Admin</p>
           </div>
+          <div className="flex items-center gap-3">
+          <button
+            onClick={onLogout}
+            className="px-4 py-2 border border-border rounded-lg text-sm text-text-secondary hover:bg-bg/60 transition-colors"
+          >
+            Logout
+          </button>
           <button
             onClick={() => setEditingProduct({})}
             className="bg-primary text-white px-4 py-2 rounded-lg font-semibold hover:bg-primary-hover transition-colors"
           >
             + Add Product
           </button>
+          </div>
         </div>
 
         {editingProduct && (
