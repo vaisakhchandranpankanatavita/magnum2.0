@@ -69,7 +69,7 @@ export function ProcessSection() {
             
             <div className="mt-12 w-full max-w-lg overflow-hidden border border-border shadow-2xl relative rounded-xl">
               <img 
-                src="/images/magnum_incubator_large_pro.png" 
+                src="/images/ig_post_DZsrk3iEjgP.jpg" 
                 alt="Magnum Results" 
                 className="w-full h-auto object-cover transition-all duration-700 hover:scale-105" 
               />

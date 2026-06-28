@@ -9,7 +9,7 @@ const featured = [
     name: 'Magnum 70',
     subtitle: 'Egg Incubator',
     price: 15000,
-    image: '/images/magnum_70_transparent.png',
+    image: '/images/ig_post_DZ4IjblSrw9.jpg',
     specs: ['70 eggs', 'Auto turn', 'HYLAM body'],
   },
   {
@@ -17,7 +17,7 @@ const featured = [
     name: 'Magnum 100',
     subtitle: 'Egg Incubator',
     price: 20000,
-    image: '/images/magnum_100_transparent.png',
+    image: '/images/ig_post_DZ4u51ASQMt.jpg',
     specs: ['100 eggs', 'Forced air', '±0.1 °C'],
   },
   {
@@ -25,7 +25,7 @@ const featured = [
     name: 'Magnum 500',
     subtitle: 'Setter + Hatcher',
     price: 40000,
-    image: '/images/magnum_500_transparent.png',
+    image: '/images/ig_post_DZsrk3iEjgP.jpg',
     specs: ['500 eggs', 'Commercial', 'PID control'],
   },
   {
@@ -33,7 +33,7 @@ const featured = [
     name: 'Spices Dryer',
     subtitle: 'Food Dehydrator',
     price: 28000,
-    image: '/images/magnum_dryer_transparent.png',
+    image: '/images/ig_post_DaATxhjyjCD.jpg',
     specs: ['10–50 kg/hr', '40–100 °C', 'Tray dryer'],
   },
   {
@@ -41,7 +41,7 @@ const featured = [
     name: 'Magnum 150',
     subtitle: 'Egg Incubator',
     price: 24000,
-    image: '/images/magnum_100_transparent.png',
+    image: '/images/ig_post_DZ4u51ASQMt.jpg',
     specs: ['150 eggs', 'Auto turn', 'Precision control'],
   },
   {
@@ -49,7 +49,7 @@ const featured = [
     name: 'Magnum 300',
     subtitle: 'Egg Incubator',
     price: 32000,
-    image: '/images/magnum_500_transparent.png',
+    image: '/images/ig_post_DZsrk3iEjgP.jpg',
     specs: ['300 eggs', 'Dual fan', 'Commercial grade'],
   },
   {
@@ -57,7 +57,7 @@ const featured = [
     name: 'Fruit Dehydrator',
     subtitle: 'Food Dehydrator',
     price: 35000,
-    image: '/images/magnum_dryer_transparent.png',
+    image: '/images/ig_post_DZ3ATyuyt5g.jpg',
     specs: ['Stainless steel', 'Multi-tray', 'Timer control'],
   },
   {
@@ -65,7 +65,7 @@ const featured = [
     name: 'Magnum Mini',
     subtitle: 'Hobby Incubator',
     price: 8500,
-    image: '/images/magnum_70_transparent.png',
+    image: '/images/ig_post_DZ4IjblSrw9.jpg',
     specs: ['30 eggs', 'Compact', 'Easy clean'],
   },
 ]

@@ -5,12 +5,12 @@ const applications = [
   {
     title: 'Commercial Hatcheries',
     desc: 'Ensuring 95%+ hatch rates for poultry, quail, and exotic birds.',
-    image: '/images/magnum_chicks.png',
+    image: '/images/ig_post_DZsrk3iEjgP.jpg',
   },
   {
     title: 'Food Processing & Spices',
     desc: 'Perfect dehydration of turmeric, chilies, fruits, and meats.',
-    image: '/images/magnum_spices.png',
+    image: '/images/ig_post_DZ3Fc0_SWCg.jpg',
   },
 ]
 

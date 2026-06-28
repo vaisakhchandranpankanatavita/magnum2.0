@@ -70,7 +70,7 @@ export function ContextSection() {
             
             <div className="mt-12 w-full max-w-md overflow-hidden rounded-xl shadow-lg border border-border">
               <img 
-                src="/images/magnum_incubator_pro.png" 
+                src="/images/ig_post_DZ4u51ASQMt.jpg" 
                 alt="Magnum Build Quality" 
                 className="w-full h-auto object-cover transition-all duration-700 hover:scale-105" 
               />
@@ -82,7 +82,7 @@ export function ContextSection() {
             <ScrollReveal variant="right" delay={0.1}>
               <div className="mb-10 w-full overflow-hidden border border-border shadow-2xl relative">
                 <img 
-                  src="/images/magnum_3_door_dehydrator_pro.png" 
+                  src="/images/ig_post_DaATxhjyjCD.jpg" 
                   alt="Magnum Incubators" 
                   className="w-full h-[400px] object-cover object-center transition-all duration-700 hover:scale-105" 
                 />

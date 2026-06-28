@@ -75,7 +75,7 @@ export function FeaturesSection() {
 
             <ScrollReveal variant="up" delay={0.2} className="relative mt-auto w-full max-w-sm mx-auto lg:mx-0 overflow-hidden rounded-xl border border-border shadow-xl">
               <img 
-                src="/images/magnum_100_studio.png" 
+                src="/images/ig_post_DZ4IjblSrw9.jpg" 
                 alt="Magnum Incubator Engineering" 
                 className="w-full h-auto object-cover relative z-10 transition-transform duration-700 hover:scale-105" 
               />
