@@ -10,6 +10,7 @@ import { TrustSection } from '@/components/home/TrustSection'
 import { TestimonialSection } from '@/components/home/TestimonialSection'
 import { FAQSection } from '@/components/home/FAQSection'
 import { CTASection } from '@/components/home/CTASection'
+import { DryerVideoSection } from '@/components/home/DryerVideoSection'
 
 export default function Home() {
   return (
@@ -50,6 +51,7 @@ export default function Home() {
       />
       <div className="relative z-10">
         <Hero />
+        <DryerVideoSection />
         <ContextSection />
         <FeaturesSection />
         <ProcessSection />
