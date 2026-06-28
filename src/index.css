@@ -77,11 +77,10 @@
    and mandatory snap would trap content, so phones scroll naturally. */
 @media (min-width: 1024px) {
   html {
-    scroll-snap-type: y mandatory;
-    scroll-behavior: auto; /* Remove smooth to fix snap conflicts */
+    scroll-snap-type: y proximity;
+    scroll-behavior: smooth;
   }
   .snap-section {
     scroll-snap-align: start;
-    scroll-snap-stop: always;
   }
 }

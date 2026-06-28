@@ -32,10 +32,10 @@ const testimonials = [
 export function TestimonialSection() {
   return (
     <section
-      className="snap-section theme-dark text-text-primary bg-animate-3"
+      className="snap-section theme-dark text-text-primary"
       style={{
         padding: 'var(--section-padding) var(--container-px)',
-        borderTop: '1px solid rgba(0,0,0,0.04)',
+        background: 'linear-gradient(135deg, #1c1411 0%, #2B2B2B 50%, #1a1714 100%)',
       }}
     >
       <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto' }}>
