@@ -19,7 +19,7 @@ export function Hero() {
       style={{ height: 'calc(100vh - 64px)', backgroundColor: '#111214' }}
     >
       {/* Parallax video layer */}
-      <motion.div className="absolute inset-0 w-full h-full" style={{ y: videoY }}>
+      <motion.div className="absolute inset-0 w-full h-full" style={{ y: videoY, willChange: 'transform' }}>
         <video
           src={heroBg}
           className="w-full h-full object-cover"
@@ -28,6 +28,7 @@ export function Hero() {
           muted
           loop
           playsInline
+          preload="auto"
           aria-hidden
         />
         <div className="absolute inset-0 bg-gradient-to-br from-[#161618]/95 via-[#161618]/75 to-[#D4AF37]/25 mix-blend-multiply" />

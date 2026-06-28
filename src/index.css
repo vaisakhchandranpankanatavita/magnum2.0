@@ -46,9 +46,6 @@
   }
 
   html {
-    /* Glide smoothly between sections instead of jumping. */
-    scroll-behavior: smooth;
-    /* Offset section tops so they don't land under the 64px sticky navbar. */
     scroll-padding-top: 64px;
   }
 
@@ -77,10 +74,14 @@
    and mandatory snap would trap content, so phones scroll naturally. */
 @media (min-width: 1024px) {
   html {
-    scroll-snap-type: y proximity;
-    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
   }
   .snap-section {
     scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  /* Last snap section: allow scrolling past it to reach the footer */
+  .snap-section:last-of-type {
+    scroll-snap-stop: normal;
   }
 }
