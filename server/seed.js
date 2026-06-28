@@ -1,4 +1,4 @@
-import db from './db.js';
+import sql, { initDb } from './db.js';
 
 const products = [
   // ── Egg Incubators ──────────────────────────────────────────────────────────
@@ -31,7 +31,7 @@ const products = [
     },
     features: [
       'Dual power: AC mains + 12V DC (works during power cuts)',
-      'Thick HYLAM insulation — maintains temperature through Kerala\'s humid heat',
+      "Thick HYLAM insulation — maintains temperature through Kerala's humid heat",
       'Auto-stop turning on day 18 (lockdown mode)',
       'Compatible with chicken, duck, turkey, quail, emu eggs',
       'Hatching rate: 90–95% guaranteed',
@@ -41,6 +41,7 @@ const products = [
     rating: 4.3,
     reviewCount: 81,
     isFeatured: true,
+    isNew: false,
   },
   {
     id: 'inc-002',
@@ -81,6 +82,7 @@ const products = [
     rating: 4.4,
     reviewCount: 42,
     isFeatured: true,
+    isNew: false,
   },
   {
     id: 'inc-003',
@@ -96,7 +98,7 @@ const products = [
     shortDescription:
       'Commercial-grade 500-egg setter and hatcher combo with automatic turning, forced air, and HYLAM cabinet.',
     description:
-      'The Magnum 500 is designed for commercial poultry farms running large batches. Separate setter and hatcher sections allow continuous incubation — load new eggs every week without disturbing hatching eggs. The forced-air fan system ensures uniform temperature to within ±0.1°C across the entire cabinet.',
+      "The Magnum 500 is designed for commercial poultry farms running large batches. Separate setter and hatcher sections allow continuous incubation — load new eggs every week without disturbing hatching eggs. The forced-air fan system ensures uniform temperature to within ±0.1°C across the entire cabinet.",
     specs: {
       'Egg Capacity': '500 Eggs (setter + hatcher)',
       'Incubation Type': 'Fully Automatic',
@@ -122,6 +124,7 @@ const products = [
     rating: 4.5,
     reviewCount: 28,
     isFeatured: false,
+    isNew: false,
   },
   {
     id: 'inc-004',
@@ -129,6 +132,7 @@ const products = [
     name: 'Magnum 1000 Egg Hatching Machine',
     categorySlug: 'egg-incubators',
     price: 59999,
+    compareAtPrice: null,
     images: [
       'https://5.imimg.com/data5/EB/NJ/YE/ANDROID-80524934/product-jpeg-500x500.jpg',
       'https://5.imimg.com/data5/WB/SK/NO/ANDROID-80524934/beautyplus-20191022194132418-save-jpg-500x500.jpg',
@@ -161,6 +165,7 @@ const products = [
     rating: 4.6,
     reviewCount: 18,
     isFeatured: false,
+    isNew: false,
   },
 
   // ── Food Dehydrators / Dryers ─────────────────────────────────────────────────
@@ -209,6 +214,7 @@ const products = [
     name: 'Magnum Tray Dryer — 12 Tray (Full SS)',
     categorySlug: 'food-dehydrators',
     price: 110000,
+    compareAtPrice: null,
     images: [
       'https://5.imimg.com/data5/OQ/UH/VZ/ANDROID-80524934/product-jpeg-500x500.jpg',
       'https://5.imimg.com/data5/ANDROID/Default/2026/6/617072461/GQ/ME/KX/80524934/product-jpeg-500x500.jpg',
@@ -238,6 +244,7 @@ const products = [
     rating: 4.6,
     reviewCount: 14,
     isFeatured: false,
+    isNew: false,
   },
   {
     id: 'deh-003',
@@ -253,7 +260,7 @@ const products = [
     shortDescription:
       '250 kg/batch electric copra dryer machine (batch type). 24 trays, ideal for coconut farmers and copra processors in Kerala.',
     description:
-      'Designed specifically for Kerala\'s copra industry, the Magnum Copra Dryer processes 250 kg of coconut per batch. Electric heating eliminates the smoke and inconsistency of traditional kilns, delivering uniformly dried copra with higher oil yield and better market value.',
+      "Designed specifically for Kerala's copra industry, the Magnum Copra Dryer processes 250 kg of coconut per batch. Electric heating eliminates the smoke and inconsistency of traditional kilns, delivering uniformly dried copra with higher oil yield and better market value.",
     specs: {
       'Batch Capacity': '250 kg',
       'Number of Trays': '24',
@@ -275,6 +282,7 @@ const products = [
     rating: 4.5,
     reviewCount: 9,
     isFeatured: false,
+    isNew: false,
   },
   {
     id: 'deh-004',
@@ -282,6 +290,7 @@ const products = [
     name: 'Magnum Food Dehydrator — 48 Tray (Full SS)',
     categorySlug: 'food-dehydrators',
     price: 215000,
+    compareAtPrice: null,
     images: [
       '/images/magnum_dryer_transparent.png',
       'https://5.imimg.com/data5/ANDROID/Default/2026/6/617072461/GQ/ME/KX/80524934/product-jpeg-500x500.jpg',
@@ -310,39 +319,29 @@ const products = [
     rating: 4.7,
     reviewCount: 6,
     isFeatured: false,
-  }
+    isNew: false,
+  },
 ];
 
-const seed = () => {
-  db.serialize(() => {
-    products.forEach((product) => {
-      const { id, slug, name, categorySlug, price, compareAtPrice, images, shortDescription, description, specs, features, inStock, stockCount, rating, reviewCount, isFeatured } = product;
-      const isNew = product.isNew || false;
-      
-      const query = `
-        INSERT OR IGNORE INTO products (id, slug, name, categorySlug, price, compareAtPrice, images, shortDescription, description, specs, features, inStock, stockCount, rating, reviewCount, isFeatured, isNew)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-      `;
-      
-      const params = [
-        id, slug, name, categorySlug, price, compareAtPrice, 
-        JSON.stringify(images || []), shortDescription, description, 
-        JSON.stringify(specs || {}), JSON.stringify(features || []), 
-        inStock ? 1 : 0, stockCount, rating, reviewCount, 
-        isFeatured ? 1 : 0, isNew ? 1 : 0
-      ];
+await initDb();
 
-      db.run(query, params, (err) => {
-        if (err) {
-          console.error('Error inserting product:', err);
-        } else {
-          console.log(`Seeded ${name}`);
-        }
-      });
-    });
-  });
-};
+for (const p of products) {
+  try {
+    await sql`
+      INSERT INTO products (id, slug, name, "categorySlug", price, "compareAtPrice", images, "shortDescription", description, specs, features, "inStock", "stockCount", rating, "reviewCount", "isFeatured", "isNew")
+      VALUES (
+        ${p.id}, ${p.slug}, ${p.name}, ${p.categorySlug}, ${p.price}, ${p.compareAtPrice ?? null},
+        ${JSON.stringify(p.images)}, ${p.shortDescription}, ${p.description},
+        ${JSON.stringify(p.specs)}, ${JSON.stringify(p.features)},
+        ${p.inStock}, ${p.stockCount}, ${p.rating}, ${p.reviewCount},
+        ${p.isFeatured}, ${p.isNew}
+      )
+      ON CONFLICT (id) DO NOTHING
+    `;
+    console.log(`Seeded: ${p.name}`);
+  } catch (err) {
+    console.error(`Error seeding ${p.name}:`, err.message);
+  }
+}
 
-setTimeout(() => {
-  seed();
-}, 1000); // give DB time to initialize
+console.log('Seed complete.');
