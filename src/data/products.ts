@@ -10,8 +10,8 @@ export const products: Product[] = [
     price: 15000,
     compareAtPrice: 18000,
     images: [
-      'https://5.imimg.com/data5/ANDROID/Default/2026/4/600785547/CT/VF/LN/80524934/product-jpeg-500x500.jpg',
-      'https://5.imimg.com/data5/QJ/CP/XL/ANDROID-80524934/product-jpeg-500x500.jpg',
+      '/images/ig_post_DZ4u51ASQMt.jpg',
+      '/images/ig_post_DZ4IjblSrw9.jpg',
     ],
     shortDescription:
       'Fully automatic 70-egg incubator with HYLAM body, digital temperature control, and automatic egg turning. Compatible with chicken, duck, and quail eggs.',
@@ -50,8 +50,8 @@ export const products: Product[] = [
     price: 20000,
     compareAtPrice: 24000,
     images: [
-      'https://5.imimg.com/data5/YZ/QX/RO/SELLER-80524934/fully-automatic-egg-hatching-machine-for-home-use-500x500.jpg',
-      'https://5.imimg.com/data5/ANDROID/Default/2026/4/600785547/CT/VF/LN/80524934/product-jpeg-500x500.jpg',
+      '/images/ig_post_DZ4IjblSrw9.jpg',
+      '/images/ig_post_DZ4u51ASQMt.jpg',
     ],
     shortDescription:
       'Fully automatic 100-egg incubator — ideal for small farm operations. HYLAM body, auto turning, digital controller.',
@@ -90,8 +90,8 @@ export const products: Product[] = [
     price: 40000,
     compareAtPrice: 48000,
     images: [
-      'https://5.imimg.com/data5/WB/SK/NO/ANDROID-80524934/beautyplus-20191022194132418-save-jpg-500x500.jpg',
-      'https://5.imimg.com/data5/YZ/QX/RO/SELLER-80524934/fully-automatic-egg-hatching-machine-for-home-use-500x500.jpg',
+      '/images/ig_post_DZsrk3iEjgP.jpg',
+      '/images/ig_post_DZ4u51ASQMt.jpg',
     ],
     shortDescription:
       'Commercial-grade 500-egg setter and hatcher combo with automatic turning, forced air, and HYLAM cabinet.',
@@ -130,8 +130,8 @@ export const products: Product[] = [
     categorySlug: 'egg-incubators',
     price: 59999,
     images: [
-      'https://5.imimg.com/data5/EB/NJ/YE/ANDROID-80524934/product-jpeg-500x500.jpg',
-      'https://5.imimg.com/data5/WB/SK/NO/ANDROID-80524934/beautyplus-20191022194132418-save-jpg-500x500.jpg',
+      '/images/ig_post_DZsrk3iEjgP.jpg',
+      '/images/ig_post_DZ4IjblSrw9.jpg',
     ],
     shortDescription:
       'Large-scale 1000-egg hatching machine for commercial poultry operations. MAGNUM brand, fully automatic, 90–95% hatch rate guaranteed.',
@@ -172,8 +172,8 @@ export const products: Product[] = [
     price: 28000,
     compareAtPrice: 34000,
     images: [
-      'https://5.imimg.com/data5/ANDROID/Default/2026/6/617071775/ES/PM/DO/80524934/product-jpeg-500x500.jpg',
-      'https://5.imimg.com/data5/ANDROID/Default/2020/9/PJ/PB/VZ/80524934/product-jpeg-500x500.jpg',
+      '/images/ig_post_DaATxhjyjCD.jpg',
+      '/images/ig_post_DZmjv6WShg-.jpg',
     ],
     shortDescription:
       '10 kg capacity electric spices dryer for drying chilli, pepper, cardamom, turmeric and other spices. Tray-dryer design with even heat distribution.',
@@ -210,8 +210,8 @@ export const products: Product[] = [
     categorySlug: 'food-dehydrators',
     price: 110000,
     images: [
-      'https://5.imimg.com/data5/OQ/UH/VZ/ANDROID-80524934/product-jpeg-500x500.jpg',
-      'https://5.imimg.com/data5/ANDROID/Default/2026/6/617072461/GQ/ME/KX/80524934/product-jpeg-500x500.jpg',
+      '/images/ig_post_DZ3ATyuyt5g.jpg',
+      '/images/ig_post_DaATxhjyjCD.jpg',
     ],
     shortDescription:
       '12-tray full stainless steel tray dryer (SS304) for commercial food drying. Suitable for fruits, vegetables, meat, fish, and herbs.',
@@ -247,8 +247,8 @@ export const products: Product[] = [
     price: 170000,
     compareAtPrice: 200000,
     images: [
-      'https://5.imimg.com/data5/SELLER/Default/2022/9/JG/EX/KI/80524934/copra-dryer-500x500.png',
-      'https://5.imimg.com/data5/OQ/UH/VZ/ANDROID-80524934/product-jpeg-500x500.jpg',
+      '/images/ig_post_DZ3Fc0_SWCg.jpg',
+      '/images/ig_post_DaBYeP1Eouh.jpg',
     ],
     shortDescription:
       '250 kg/batch electric copra dryer machine (batch type). 24 trays, ideal for coconut farmers and copra processors in Kerala.',
@@ -283,8 +283,8 @@ export const products: Product[] = [
     categorySlug: 'food-dehydrators',
     price: 215000,
     images: [
-      'https://5.imimg.com/data5/ANDROID/Default/2020/9/PJ/PB/VZ/80524934/product-jpeg-500x500.jpg',
-      'https://5.imimg.com/data5/ANDROID/Default/2026/6/617072461/GQ/ME/KX/80524934/product-jpeg-500x500.jpg',
+      '/images/ig_post_DaBYeP1Eouh.jpg',
+      '/images/ig_post_DZ3ATyuyt5g.jpg',
     ],
     shortDescription:
       'Large-scale 48-tray full stainless steel food dehydrator. Temperature range 40–100°C. Ideal for industrial food processing units.',
